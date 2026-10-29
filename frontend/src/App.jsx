@@ -53,7 +53,11 @@ const _API_ENV = import.meta.env.VITE_INTERVIEWIQ_API_URL ?? import.meta.env.VIT
 const API_URL = _API_ENV === undefined ? "https://upskill25-mock-test.hf.space" : _API_ENV;
 const TOKEN_KEY = "upskillize_token";
 
-const getToken = () => localStorage.getItem(TOKEN_KEY) || localStorage.getItem("token") || "";
+const readStore = (s, k) => { try { return s.getItem(k) || ""; } catch { return ""; } };
+// The LMS stores its JWT in sessionStorage when VITE_SESSION_ONLY=true, else localStorage — check both.
+const getToken = () =>
+  readStore(localStorage, TOKEN_KEY) || readStore(localStorage, "token") ||
+  readStore(sessionStorage, TOKEN_KEY) || readStore(sessionStorage, "token");
 const authHeaders = () => {
   const t = getToken();
   return t ? { Authorization: "Bearer " + t } : {};
