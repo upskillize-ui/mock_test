@@ -3,4 +3,9 @@
 @tailwind utilities;
 
 html, body, #root { height: 100%; background: #FAF9F5; }
+/* Inside the LMS the portal's own scene shows through (see lmsTheme.js);
+   stand-alone the page gets a soft day backdrop that matches the portal. */
+html[data-iq-embedded="1"], html[data-iq-embedded="1"] body, html[data-iq-embedded="1"] #root { background: transparent; }
+html[data-iq-embedded="0"], html[data-iq-embedded="0"] body, html[data-iq-embedded="0"] #root {
+  background: linear-gradient(160deg, #cfe7ef 0%, #e4f1f5 45%, #f3f6f4 100%) fixed; }
 body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }

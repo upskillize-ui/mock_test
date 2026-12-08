@@ -5,6 +5,7 @@ import InterviewerCharacter, {
   wireTtsAnalyser, resumeTtsAnalyser, pickInterviewer,
 } from "./InterviewerCharacter.jsx";
 import Lobby from "./Lobby.jsx";
+import { lmsNavigate } from "./lmsTheme.js";
 import { startFocusMonitor } from "./focusMonitor.js";
 import {
   questionSeconds, expiryAction, shouldArmAbandon, SKIP_MARKER,
@@ -960,6 +961,74 @@ const CSS = `
     .iq-tile--active.iq-tile--talking,.iq-strip--cue,.iq-strip-dot,.iq-surface-idle{animation:none!important}
     .iq-livebar{transition:none}
   }
+
+  /* ═══ LMS redesign layer (glass, theme-aware via --iq-* from lmsTheme.js) ═══ */
+  .iq-page{font-family:var(--rd-font-body,Inter,-apple-system,'Segoe UI',sans-serif);color:var(--iq-ink);width:100%;box-sizing:border-box;padding:20px 22px 40px}
+  .iq-page *{box-sizing:border-box}
+  .iq-crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:13.5px;color:var(--iq-dim);margin:0 2px 12px}
+  .iq-crumbs a,.iq-crumbs button{color:var(--iq-dim);text-decoration:none;background:none;border:0;padding:0;font:inherit;cursor:pointer}
+  .iq-crumbs a:hover,.iq-crumbs button:hover{color:var(--iq-ink);text-decoration:underline;text-underline-offset:3px}
+  .iq-crumbs [aria-current]{color:var(--iq-ink);font-weight:600}
+  .iq-glass{background:var(--iq-glass);border:1px solid var(--iq-border);box-shadow:0 18px 50px rgba(0,0,0,.12),inset 0 1px 0 rgba(255,255,255,.2);-webkit-backdrop-filter:blur(34px) saturate(160%);backdrop-filter:blur(34px) saturate(160%)}
+  .iq-band{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;padding:16px;border-radius:30px;margin-bottom:14px}
+  .iq-band-art{flex:none;width:64px;height:64px;border-radius:18px;object-fit:cover;display:block;border:1px solid var(--iq-line)}
+  .iq-band-eyebrow{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--iq-accent)}
+  .iq-band-title{margin:0;font-family:'Playfair Display',Georgia,serif;font-size:26px;font-weight:700;line-height:1.2;color:var(--iq-ink)}
+  .iq-band-actions{display:flex;flex-wrap:wrap;gap:8px;margin-left:auto}
+  .iq-cols{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-start}
+  .iq-main{flex:3 1 480px;min-width:0;display:flex;flex-direction:column;gap:14px}
+  .iq-side{flex:1 1 290px;min-width:0;position:sticky;top:14px;align-self:flex-start}
+  .iq-card{border-radius:26px;padding:20px 22px}
+  .iq-step-head{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+  .iq-step-num{flex:none;width:34px;height:34px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:14px;font-weight:600;color:var(--iq-ink);background:var(--iq-glass-soft);border:1px solid var(--iq-border)}
+  .iq-step-name{margin:0;font-size:17px;font-weight:600;color:var(--iq-ink)}
+  .iq-label{display:block;font-size:14px;font-weight:600;color:var(--iq-ink);margin:16px 0 8px}
+  .iq-label:first-of-type{margin-top:0}
+  .iq-label span{font-weight:400;color:var(--iq-dim)}
+  .iq-chips{display:flex;flex-wrap:wrap;gap:8px}
+  .iq-chip{min-height:40px;padding:0 16px;border-radius:999px;font-family:inherit;font-size:14px;font-weight:600;cursor:pointer;
+    background:var(--iq-glass-strong);color:var(--iq-ink);border:1px solid color-mix(in srgb,var(--iq-ink) 16%,transparent);transition:background .15s,color .15s,box-shadow .15s}
+  .iq-chip:hover{border-color:var(--iq-accent)}
+  .iq-chip:focus-visible,.iq-btn:focus-visible,.iq-field:focus-visible{outline:2px solid var(--iq-accent);outline-offset:2px}
+  .iq-chip[aria-pressed="true"],.iq-btn:not(.ghost):not(:disabled){color:var(--iq-accent-ink);border-color:transparent;
+    background:radial-gradient(70% 120% at 0% 40%,color-mix(in srgb,#fff 34%,transparent),transparent 70%),linear-gradient(120deg,var(--iq-accent),color-mix(in srgb,var(--iq-accent) 86%,#fff));
+    box-shadow:0 6px 18px rgba(var(--iq-accent-rgb),.32),inset 0 1px 0 rgba(255,255,255,.35)}
+  .iq-chip.crit[aria-pressed="true"]{background:#C4314B;color:#fff;box-shadow:0 6px 18px rgba(196,49,75,.3)}
+  .iq-chip .iq-critical-dot{display:inline-block;margin-right:6px;vertical-align:1px}
+  .iq-field{width:100%;min-height:46px;padding:11px 16px;border-radius:16px;font-family:inherit;font-size:14.5px;color:var(--iq-ink);outline:none;
+    background:var(--iq-glass-soft);border:1px solid color-mix(in srgb,var(--iq-ink) 16%,transparent)}
+  .iq-field::placeholder{color:var(--iq-dim);opacity:.85}
+  textarea.iq-field{resize:vertical;line-height:1.6}
+  select.iq-field{cursor:pointer;appearance:auto}
+  select.iq-field option{color:#0F2530;background:#fff}
+  .iq-note{font-size:13px;color:var(--iq-dim);margin-top:8px;line-height:1.5}
+  .iq-callout{margin-top:10px;padding:11px 14px;border-radius:14px;font-size:13.5px;line-height:1.55;color:var(--iq-ink);background:var(--iq-glass-soft);border:1px solid var(--iq-border);border-left:3px solid var(--iq-accent)}
+  .iq-callout.warn{border-left-color:#C4314B}
+  .iq-callout.gold{border-left-color:#C8992A}
+  .iq-panel-title{margin:0 0 6px;font-size:17px;font-weight:600;color:var(--iq-ink)}
+  .iq-row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:9px 0;border-bottom:1px solid var(--iq-divider)}
+  .iq-row>span:first-child{font-size:13.5px;color:var(--iq-dim)}
+  .iq-row>span:last-child{font-size:13.5px;font-weight:600;color:var(--iq-ink);text-align:right;overflow-wrap:anywhere}
+  .iq-consent{display:flex;gap:10px;align-items:flex-start;cursor:pointer;margin-top:14px;font-size:13px;line-height:1.55;color:var(--iq-ink)}
+  .iq-consent input{margin-top:3px;width:17px;height:17px;flex-shrink:0;accent-color:var(--iq-accent)}
+  .iq-btn{width:100%;min-height:48px;margin-top:14px;padding:0 22px;border-radius:999px;border:none;font-family:inherit;font-size:15px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+  .iq-btn:disabled{cursor:not-allowed;color:var(--iq-accent-ink);background:color-mix(in srgb,var(--iq-accent) 45%,transparent)}
+  .iq-btn.ghost,.iq-band-actions .iq-btn{width:auto;min-height:40px;margin:0;padding:0 16px;font-size:13.5px;font-weight:600}
+  .iq-btn.ghost{background:var(--iq-glass-strong);color:var(--iq-ink);border:1px solid color-mix(in srgb,var(--iq-ink) 16%,transparent)}
+  .iq-fine{font-size:12.5px;color:var(--iq-dim);margin:10px 0 0}
+  /* Light surface for the screens that keep their own (white-card) design. */
+  .iq-sheet{border-radius:26px;background:rgba(255,255,255,.9);border:1px solid rgba(255,255,255,.75);box-shadow:0 18px 50px rgba(0,0,0,.14);
+    -webkit-backdrop-filter:blur(30px);backdrop-filter:blur(30px);color:#1a1a1a;overflow:hidden}
+  @media(max-width:640px){
+    .iq-page{padding:14px 12px 32px}
+    .iq-band{padding:12px;border-radius:22px}
+    .iq-band-art{width:52px;height:52px;border-radius:14px}
+    .iq-band-title{font-size:22px}
+    .iq-band-actions{margin-left:0;width:100%}
+    .iq-card{padding:16px;border-radius:22px}
+    .iq-side{position:static}
+    .iq-chip{padding:0 14px;font-size:13.5px}
+  }
 `;
 
 function Tip({ children, style = {} }) {
@@ -980,6 +1049,36 @@ const completionLabel = (status, ct) => {
   if (status === "completed") return { label: "COMPLETED", bg: T.greenSoft, fg: T.green };
   return { label: status?.toUpperCase() || "—", bg: T.bg, fg: T.muted };
 };
+
+// ─── Breadcrumb + agent band, shared by every non-room screen ──────────────
+// "AI Agents" goes back to the LMS (the parent window) through lmsNavigate.
+// No "Back" buttons: each crumb is the way back.
+function AgentHeader({ crumbs, actions }) {
+  const sep = <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg>;
+  return (
+    <>
+      <nav aria-label="Breadcrumb" className="iq-crumbs">
+        <a href="/student/agents" target="_top" onClick={(e) => { e.preventDefault(); lmsNavigate("/student/agents"); }}>AI Agents</a>
+        {crumbs.map((c, i) => (
+          <span key={c.label} style={{ display: "inline-flex", alignItems: "center", gap: 8 }}>
+            {sep}
+            {i === crumbs.length - 1 || !c.onClick
+              ? <span aria-current={i === crumbs.length - 1 ? "page" : undefined}>{c.label}</span>
+              : <button type="button" onClick={c.onClick}>{c.label}</button>}
+          </span>
+        ))}
+      </nav>
+      <div className="iq-band iq-glass">
+        <img className="iq-band-art" src={`${import.meta.env.BASE_URL || "/"}ag-interviewiq.jpg`} alt="" aria-hidden="true" />
+        <div style={{ display: "flex", flexDirection: "column", gap: 2, minWidth: 0, flex: "1 1 200px" }}>
+          <div className="iq-band-eyebrow">AI mock interview</div>
+          <h1 className="iq-band-title">InterviewIQ</h1>
+        </div>
+        {actions && <div className="iq-band-actions">{actions}</div>}
+      </div>
+    </>
+  );
+}
 
 function SetupScreen({ onStart, userName }) {
   const [role, setRole] = useState(ROLES[0]);
@@ -1069,308 +1168,173 @@ function SetupScreen({ onStart, userName }) {
   };
 
   if (starting) return (
-    <div style={{ fontFamily: T.font, width: "100%", boxSizing: "border-box", padding: "100px 28px", textAlign: "center" }}>
-      <div style={{ fontSize: 22, fontWeight: 800, color: T.navy, marginBottom: 8 }}>Preparing your interview...</div>
-      <div style={{ fontSize: 13, color: T.muted, marginBottom: 28 }}>Setting up personalized questions for {userName || "you"}</div>
-      <div style={{ width: 200, height: 3, borderRadius: 2, background: T.border, overflow: "hidden", margin: "0 auto 32px" }}>
-        <div style={{ height: "100%", background: T.navy, borderRadius: 2, animation: "iqLoad 2s ease-in-out infinite" }} />
+    <div className="iq-card iq-glass" role="status" style={{ textAlign: "center", padding: "56px 24px" }}>
+      <div style={{ fontSize: 20, fontWeight: 600, color: "var(--iq-ink)", marginBottom: 6 }}>Preparing your interview…</div>
+      <div style={{ fontSize: 13.5, color: "var(--iq-dim)", marginBottom: 24 }}>Setting up personalised questions for {userName || "you"}</div>
+      <div style={{ width: "min(200px,70%)", height: 3, borderRadius: 2, background: "var(--iq-line)", overflow: "hidden", margin: "0 auto 24px" }}>
+        <div style={{ height: "100%", background: "var(--iq-accent)", borderRadius: 2, animation: "iqLoad 2s ease-in-out infinite" }} />
       </div>
-      <div style={{ padding: "14px 24px", borderRadius: 10, background: T.bg, border: "1px solid " + T.border, display: "inline-block", fontSize: 13, color: T.muted, maxWidth: 400, lineHeight: 1.6, animation: "iqFade .5s ease" }} key={tipIdx}>{LOADING_TIPS[tipIdx]}</div>
+      <div className="iq-callout" style={{ display: "inline-block", maxWidth: 420, animation: "iqFade .5s ease" }} key={tipIdx}>{LOADING_TIPS[tipIdx]}</div>
     </div>
   );
 
+  const companyLabel = (COMPANIES.find(c => c.value === company) || {}).label || "General";
+  const summary = [
+    ["Role", finalRole],
+    ["Level", level],
+    ["Company", companyName.trim() || (company === "Other" ? (customCompany || "Other") : companyLabel)],
+    ["Length", `${duration} min`],
+    ["Difficulty", difficulty],
+    ["Feedback", mode === "coach" ? "After each answer" : "At the end"],
+    ["Mode", (SESSION_MODES.find(m => m.v === sessionMode) || {}).l],
+    ["Round", (ROUNDS.find(r => r.v === round) || {}).l],
+    ["Focus", focus.length ? focus.map(f => (f === "Other" ? (customFocus.trim() || "Other") : f)).join(", ") : "None chosen"],
+    ["Job description", jd.trim() ? "Used" : "Not used"],
+  ];
+
   return (
-    <div style={{ fontFamily: T.font, width: "100%", boxSizing: "border-box", padding: "24px 28px" }}>
-      <div style={{ background: T.navy, borderRadius: 12, padding: "22px 28px", marginBottom: 14, display: "flex", alignItems: "center", justifyContent: "space-between" }}>
-        <div className="iq-hero">
-          <div style={{ color: "#fff", fontWeight: 800, fontSize: 22, letterSpacing: "-.02em" }}>InterviewIQ</div>
-          <div style={{ color: "rgba(255,255,255,.35)", fontSize: 12, marginTop: 2 }}>by Upskillize</div>
-          <p className="iq-hero-desc" style={{ color: "rgba(255,255,255,.5)", fontSize: 13, lineHeight: 1.6, maxWidth: 400, opacity: 0, maxHeight: 0, overflow: "hidden", transition: "opacity .3s, max-height .3s", margin: 0 }}>Practice with real interview questions. Get scored. Know your selection chances.</p>
-        </div>
-        <div style={{ display: "flex", gap: 10 }}>
-          {[
-            { label: "7", sub: "Stages", tip: (
-              <Tip style={{ width: 270, padding: 0 }}>
-                <div style={{ padding: "10px 16px", borderBottom: "1px solid #e8e9f0" }}>
-                  <div style={{ fontWeight: 800, color: T.navy, fontSize: 11, textTransform: "uppercase", letterSpacing: ".08em" }}>Interview Flow</div>
-                  <div style={{ fontSize: 10, color: T.subtle, marginTop: 2 }}>7 progressive stages · every session</div>
-                </div>
-                <div style={{ padding: "10px 12px", display: "flex", flexDirection: "column", gap: 4 }}>
-                  {[
-                    ["01", "Warm-up", "Ice-breaker & rapport building", "#2c3e6b"],
-                    ["02", "About You", "Tell me about yourself", "#1a2744"],
-                    ["03", "Deep-dive", "Resume cross-questioning", "#1a2744"],
-                    ["04", "Role Q&A", "Domain & company-specific questions", "#1a2744"],
-                    ["05", "Pressure", "Curveball & stress test", "#c0392b"],
-                    ["06", "Your Turn", "Your questions to the interviewer", "#2d6a2d"],
-                    ["07", "Wrap-up", "Close & scoring begins", "#b8960b"],
-                  ].map(([num, title, sub, color], i) => (
-                    <div key={i} style={{ display: "flex", alignItems: "center", gap: 10, padding: "5px 4px", borderRadius: 6, background: i === 4 ? "#fdf1f0" : "transparent" }}>
-                      <div style={{ width: 26, height: 26, borderRadius: 6, background: color, display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
-                        <span style={{ fontSize: 9, fontWeight: 900, color: "#fff", letterSpacing: ".02em" }}>{num}</span>
-                      </div>
-                      <div style={{ flex: 1 }}>
-                        <div style={{ fontSize: 12, fontWeight: 700, color: T.navy, lineHeight: 1.2 }}>{title}</div>
-                        <div style={{ fontSize: 10, color: T.subtle, marginTop: 1 }}>{sub}</div>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </Tip>
-            )},
-            { label: "AI", sub: "Powered", tip: (
-              <Tip style={{ width: 240 }}>
-                <div style={{ fontWeight: 700, marginBottom: 6, color: T.navy, fontSize: 11, textTransform: "uppercase" }}>Upskillize Solutions</div>
-                <div style={{ fontSize: 12, color: T.muted, lineHeight: 1.5 }}>Adaptive AI that simulates real interviewer behavior. Questions adjust to your answers, role, and target company.</div>
-              </Tip>
-            )},
-            { label: "STAR", sub: "Scored", tip: (
-              <Tip style={{ width: 230, left: "auto", right: 0, transform: "none" }}>
-                <div style={{ fontWeight: 700, marginBottom: 8, color: T.navy, fontSize: 11, textTransform: "uppercase" }}>STAR Framework</div>
-                {[["S","Situation — Set the context"],["T","Task — Your specific role"],["A","Action — What you did"],["R","Result — Quantified outcome"]].map(([l,d],i) => <div key={i} style={{ display:"flex",gap:8,marginBottom:5 }}><span style={{ fontWeight:800,color:T.navy,minWidth:14 }}>{l}</span><span style={{ fontSize:12,color:T.muted }}>{d}</span></div>)}
-              </Tip>
-            )},
-          ].map((s, i) => (
-            <div key={i} className="iq-stat" style={{ textAlign: "center", padding: "10px 16px", background: "rgba(255,255,255,.06)", borderRadius: 8, minWidth: 70 }}>
-              <div style={{ fontSize: 18, fontWeight: 800, color: "#fff" }}>{s.label}</div>
-              <div style={{ fontSize: 10, color: "rgba(255,255,255,.4)", fontWeight: 600, textTransform: "uppercase", letterSpacing: ".04em" }}>{s.sub}</div>
-              {s.tip}
-            </div>
-          ))}
-        </div>
-      </div>
+    <div className="iq-cols">
+      <div className="iq-main">
 
-      <div className="vg2">
-        <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
-          <div className="vc">
-            <div className="vc-h"><span className="vc-t">Your Profile</span></div>
-            <div className="vc-b">
-              <label className="vl">Paste Job Description <span style={{ fontWeight: 400, color: T.subtle, textTransform: "none" }}>(optional)</span></label>
-              <textarea value={jd} onChange={e => setJd(e.target.value.slice(0, 2000))} rows={3} maxLength={2000} placeholder="Paste the JD — questions will be tailored to match requirements..." className="vi" style={{ resize: "none", minHeight: 70 }} />
-              <label className="vl" style={{ marginTop: 14 }}>Quick Self-introduction <span style={{ fontWeight: 400, color: T.subtle, textTransform: "none" }}>(optional)</span></label>
-              <textarea value={intro} onChange={e => setIntro(e.target.value.slice(0, 4000))} rows={2} maxLength={4000} placeholder="e.g. MBA graduate with 3 years in BFSI, led a credit risk project at ICICI..." className="vi" style={{ resize: "none", minHeight: 56 }} />
-            </div>
+        {/* 1 — The role */}
+        <section className="iq-card iq-glass" aria-labelledby="iq-s1">
+          <div className="iq-step-head"><span className="iq-step-num" aria-hidden="true">1</span><h2 className="iq-step-name" id="iq-s1">The role</h2></div>
+
+          <label className="iq-label" htmlFor="iq-role">Job role</label>
+          <select id="iq-role" value={role} onChange={e => setRole(e.target.value)} className="iq-field">
+            {ROLES.map(r => <option key={r}>{r}</option>)}
+          </select>
+          {role === "Other" && <input value={customRole} onChange={e => setCustomRole(e.target.value.slice(0, 120))} placeholder="Type your role…" aria-label="Your role" className="iq-field" style={{ marginTop: 8 }} />}
+
+          <span className="iq-label">Experience</span>
+          <div className="iq-chips" role="group" aria-label="Experience">
+            {LEVELS.map(l => <button key={l} type="button" className="iq-chip" aria-pressed={level === l} onClick={() => setLevel(l)}>{l}</button>)}
           </div>
 
-          <div className="vc">
-            <div className="vc-h"><span className="vc-t">Target Role</span></div>
-            <div className="vc-b">
-              <label className="vl">Job Role</label>
-              <select value={role} onChange={e => setRole(e.target.value)} className="vi" style={{ cursor: "pointer" }}>
-                {ROLES.map(r => <option key={r}>{r}</option>)}
-              </select>
-              {role === "Other" && <input value={customRole} onChange={e => setCustomRole(e.target.value.slice(0, 120))} placeholder="Type your role..." className="vi" style={{ marginTop: 8 }} />}
-
-              <label className="vl" style={{ marginTop: 14 }}>Experience Level</label>
-              <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
-                {LEVELS.map(l => <button key={l} className={"vchip" + (level === l ? " vchip-on" : "")} onClick={() => setLevel(l)}>{l}</button>)}
-              </div>
-
-              <label className="vl" style={{ marginTop: 14 }}>Company Style</label>
-              <select value={company} onChange={e => setCompany(e.target.value)} className="vi" style={{ cursor: "pointer" }}>
-                {COMPANIES.map(c => <option key={c.value} value={c.value}>{c.label}</option>)}
-              </select>
-              {company === "Other" && <input value={customCompany} onChange={e => setCustomCompany(e.target.value.slice(0, 120))} placeholder="Company style / sector..." className="vi" style={{ marginTop: 8 }} />}
-
-              <label className="vl" style={{ marginTop: 14 }}>Specific Company Name <span style={{ fontWeight: 400, color: T.subtle, textTransform: "none" }}>(optional)</span></label>
-              <input value={companyName} onChange={e => setCompanyName(e.target.value.slice(0, 120))} placeholder="e.g. KPMG, Razorpay, Zerodha, Deloitte..." className="vi" />
-              <div style={{ fontSize: 11, color: T.subtle, marginTop: 4 }}>Questions will be tailored to this company's interview style.</div>
-
-              {alumniCount > 0 && (
-                <div style={{ marginTop: 10, padding: "10px 14px", borderRadius: 8, background: T.goldSoft, border: "1px solid " + T.goldBorder, fontSize: 13, color: "#5a4500" }}>
-                  <strong>{alumniCount} real questions</strong> from alumni at {finalCompany} for {finalRole}.
-                </div>
-              )}
-            </div>
-          </div>
-
-          {/* MODE — how they answer. Three equal chips (.vg3), same .vchip style as every
-              other setting. Default Audio: it is what every session did before this card
-              existed, so an untouched picker changes nothing for anyone. */}
-          <div className="vc">
-            <div className="vc-h"><span className="vc-t">Mode</span></div>
-            <div className="vc-b">
-              <div className="vg3">
-                {SESSION_MODES.map(m => (
-                  <button
-                    key={m.v}
-                    className={"vchip" + (sessionMode === m.v ? " vchip-on" : "")}
-                    aria-pressed={sessionMode === m.v}
-                    onClick={() => setSessionMode(m.v)}
-                    style={{ padding: "8px 6px" }}
-                  >
-                    {m.l}
-                  </button>
-                ))}
-              </div>
-              <div style={{ fontSize: 11, color: T.subtle, marginTop: 6 }}>
-                {(SESSION_MODES.find(m => m.v === sessionMode) || {}).d}
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
-          <div className="vc">
-            <div className="vc-h"><span className="vc-t">Session Settings</span></div>
-            <div className="vc-b">
-              <label className="vl">Duration</label>
-              <div style={{ display: "flex", gap: 6 }}>
-                {DURATIONS.map(d => <button key={d.v} className={"vchip" + (duration === d.v ? " vchip-on" : "")} onClick={() => setDuration(d.v)}>{d.l}</button>)}
-              </div>
-
-              {/* Item 10(a): difficulty is ONE row of four equal chips. Critical is a chip
-                  like the others — a red dot + "Pressure panel" subtext mark it apart — and
-                  its full warning appears BELOW the row only once it is actually selected.
-                  The row wraps to 2×2 under ~700px. */}
-              <label className="vl" style={{ marginTop: 14 }}>Difficulty</label>
-              <div className="iq-diff4">
-                {DIFF_CHIPS.map(d => {
-                  const on = difficulty === d.v;
-                  return (
-                    <button key={d.v}
-                      className={"vopt" + (on ? (d.critical ? " vopt-crit-on" : " vopt-on") : "")}
-                      onClick={() => setDifficulty(d.v)} aria-pressed={on}
-                      style={{ textAlign: "center", padding: "12px 10px" }}>
-                      <div style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 6 }}>
-                        {d.critical && <span className="iq-critical-dot" />}
-                        <span style={{ fontWeight: 700, fontSize: 13, color: d.critical && on ? T.red : T.navy }}>{d.l}</span>
-                      </div>
-                      <div style={{ fontSize: 11, color: T.subtle, marginTop: 2 }}>{d.d}</div>
-                    </button>
-                  );
-                })}
-              </div>
-              {difficulty === CRITICAL.v && (
-                <div className="iq-critical-warn" role="note">
-                  The interviewer will challenge every answer you give, push back on weak
-                  reasoning, and cut you off if you ramble. She will never insult you — the
-                  criticism lands on your answers, never on you — but she will not be kind
-                  about the answers.
-                </div>
-              )}
-
-              {/* Item 10(b): heading only — the Interview / Coach options and their behaviour
-                  are unchanged. "Feedback" says what the choice actually controls. */}
-              <label className="vl" style={{ marginTop: 14 }}>Feedback</label>
-              <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8 }}>
-                {MODES.map(m => (
-                  <button key={m.v} className={"vopt" + (mode === m.v ? " vopt-on" : "")} onClick={() => setMode(m.v)}>
-                    <div style={{ fontWeight: 700, fontSize: 13, color: T.navy }}>{m.l}</div>
-                    <div style={{ fontSize: 11, color: T.subtle, marginTop: 2 }}>{m.d}</div>
-                  </button>
-                ))}
-              </div>
-
-              {/* Voice Phase 1: interviewer voice picker. */}
-              <label className="vl" style={{ marginTop: 14 }}>Interviewer Voice</label>
-              <div style={{ display: "flex", gap: 6 }}>
-                {[{ v: "female", l: "Female" }, { v: "male", l: "Male" }].map(o => (
-                  <button key={o.v} className={"vchip" + (voice === o.v ? " vchip-on" : "")} onClick={() => setVoice(o.v)}>{o.l}</button>
-                ))}
-              </div>
-            </div>
-          </div>
-
-          <div className="vc">
-            <div className="vc-h"><span className="vc-t">Interview Round</span></div>
-            <div className="vc-b">
-              <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
-                {ROUNDS.map((r) => (
-                  <button key={r.v} className={"vopt" + (round === r.v ? " vopt-on" : "")} onClick={() => setRound(r.v)}>
-                    <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
-                      <span style={{ width: 28, height: 28, borderRadius: 6, background: round === r.v ? T.navy : T.bg, color: round === r.v ? "#fff" : T.subtle, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 10, fontWeight: 800, flexShrink: 0, letterSpacing: "-.02em" }}>{r.badge}</span>
-                      <div style={{ flex: 1 }}>
-                        <div style={{ fontWeight: 700, fontSize: 13, color: T.navy }}>{r.l}</div>
-                        <div style={{ fontSize: 11, color: T.subtle, marginTop: 1 }}>{r.d}</div>
-                      </div>
-                    </div>
-                    <div className="round-detail">{r.detail}</div>
-                  </button>
-                ))}
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div className="vc" style={{ marginTop: 14 }}>
-        <div className="vc-h"><span className="vc-t">Focus Areas <span style={{ fontWeight: 400, color: T.subtle }}>(optional)</span></span></div>
-        <div className="vc-b">
-          <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
-            {FOCUS_OPTIONS.map(f => <button key={f} className={"vchip" + (focus.includes(f) ? " vchip-on" : "")} onClick={() => toggleFocus(f)}>{f}</button>)}
-          </div>
-          {focus.includes("Other") && <input value={customFocus} onChange={e => setCustomFocus(e.target.value.slice(0, 80))} placeholder="Type your focus area..." className="vi" style={{ marginTop: 8 }} />}
-        </div>
-      </div>
-
-      {/* ── A6: the confirmation card ────────────────────────────────────────
-          The session you are about to have, in one place, before you pay for it.
-
-          These are the same fields, in the same order, that intake.SessionConfig.card()
-          returns on the server — which is what the readout's Session Profile strip and the
-          attempt record both render. It reads from form state rather than a round trip
-          because every field here is form-owned and FORM WINS (A2): what you typed IS the
-          answer, so there is nothing the server could tell us about these that we do not
-          already know. Anything NOT form-owned must not be added to this card without
-          fetching the merged object, or the card and the readout will drift — which is the
-          exact failure A6 exists to prevent. */}
-      <div className="vc" style={{ marginTop: 14, borderLeft: "3px solid " + T.teal }}>
-        <div className="vc-h"><span className="vc-t">Your session</span></div>
-        <div className="vc-b">
-          <div style={{ display: "flex", flexWrap: "wrap", gap: "8px 22px" }}>
-            {[
-              ["Role", finalRole],
-              ["Level", level],
-              ["Difficulty", difficulty],
-              ["Length", `${duration} min`],
-              ["Mode", (SESSION_MODES.find(m => m.v === sessionMode) || {}).l],
-              ["Feedback", mode === "coach" ? "Coach" : "Interview"],
-              ["Round", (ROUNDS.find(r => r.v === round) || {}).l],
-              ["JD", jd.trim() ? "Used" : "Not used"],
-            ].map(([k, v]) => (
-              <div key={k}>
-                <div style={{ fontSize: 10, fontWeight: 700, color: T.subtle, textTransform: "uppercase", letterSpacing: ".04em" }}>{k}</div>
-                <div style={{ fontSize: 13, fontWeight: 600, color: T.navy, marginTop: 2 }}>{v || "—"}</div>
-              </div>
+          <span className="iq-label">Company style</span>
+          <div className="iq-chips" role="group" aria-label="Company style">
+            {COMPANIES.map(c => (
+              <button key={c.value || "general"} type="button" className="iq-chip" aria-pressed={company === c.value} onClick={() => setCompany(c.value)}>
+                {c.value === "" ? "General" : c.value === "Other" ? "Other" : c.label}
+              </button>
             ))}
           </div>
-        </div>
+          {company === "Other" && <input value={customCompany} onChange={e => setCustomCompany(e.target.value.slice(0, 120))} placeholder="Company style / sector…" aria-label="Company style or sector" className="iq-field" style={{ marginTop: 8 }} />}
+
+          <label className="iq-label" htmlFor="iq-company">Specific company <span>(optional)</span></label>
+          <input id="iq-company" value={companyName} onChange={e => setCompanyName(e.target.value.slice(0, 120))} placeholder="e.g. KPMG, Razorpay, Zerodha, Deloitte" className="iq-field" />
+          {alumniCount > 0 && (
+            <div className="iq-callout gold"><strong>{alumniCount} real questions</strong> from alumni at {finalCompany} for {finalRole}.</div>
+          )}
+
+          <label className="iq-label" htmlFor="iq-jd">Job description <span>(optional)</span></label>
+          <textarea id="iq-jd" value={jd} onChange={e => setJd(e.target.value.slice(0, 2000))} rows={3} maxLength={2000} placeholder="Paste the JD — questions will be tailored to it" className="iq-field" />
+
+          <label className="iq-label" htmlFor="iq-intro">Quick self-introduction <span>(optional)</span></label>
+          <textarea id="iq-intro" value={intro} onChange={e => setIntro(e.target.value.slice(0, 4000))} rows={2} maxLength={4000} placeholder="e.g. MBA graduate with 3 years in BFSI, led a credit risk project at ICICI…" className="iq-field" />
+        </section>
+
+        {/* 2 — The session */}
+        <section className="iq-card iq-glass" aria-labelledby="iq-s2">
+          <div className="iq-step-head"><span className="iq-step-num" aria-hidden="true">2</span><h2 className="iq-step-name" id="iq-s2">The session</h2></div>
+
+          <span className="iq-label">Length</span>
+          <div className="iq-chips" role="group" aria-label="Length">
+            {DURATIONS.map(d => <button key={d.v} type="button" className="iq-chip" aria-pressed={duration === d.v} onClick={() => setDuration(d.v)}>{d.l}</button>)}
+          </div>
+
+          <span className="iq-label">Difficulty</span>
+          <div className="iq-chips" role="group" aria-label="Difficulty">
+            {DIFF_CHIPS.map(d => (
+              <button key={d.v} type="button" className={"iq-chip" + (d.critical ? " crit" : "")} aria-pressed={difficulty === d.v} onClick={() => setDifficulty(d.v)}>
+                {d.critical && <span className="iq-critical-dot" />}{d.l}
+              </button>
+            ))}
+          </div>
+          <div className="iq-note">{(DIFF_CHIPS.find(d => d.v === difficulty) || {}).d}.</div>
+          {difficulty === CRITICAL.v && (
+            <div className="iq-callout warn" role="note">
+              The interviewer will challenge every answer you give, push back on weak
+              reasoning, and cut you off if you ramble. She will never insult you — the
+              criticism lands on your answers, never on you — but she will not be kind
+              about the answers.
+            </div>
+          )}
+
+          {/* "Feedback" says what the choice controls; the wire field is still `mode`. */}
+          <span className="iq-label">Feedback</span>
+          <div className="iq-chips" role="group" aria-label="Feedback">
+            {MODES.map(m => (
+              <button key={m.v} type="button" className="iq-chip" aria-pressed={mode === m.v} onClick={() => setMode(m.v)}>
+                {m.v === "coach" ? "After each answer" : "At the end"}
+              </button>
+            ))}
+          </div>
+
+          {/* MODE — how they answer (sent as session_mode). Default Audio. */}
+          <span className="iq-label">How you answer</span>
+          <div className="iq-chips" role="group" aria-label="How you answer">
+            {SESSION_MODES.map(m => <button key={m.v} type="button" className="iq-chip" aria-pressed={sessionMode === m.v} onClick={() => setSessionMode(m.v)}>{m.l}</button>)}
+          </div>
+          <div className="iq-note">{(SESSION_MODES.find(m => m.v === sessionMode) || {}).d}.</div>
+
+          <span className="iq-label">Interviewer voice</span>
+          <div className="iq-chips" role="group" aria-label="Interviewer voice">
+            {[{ v: "female", l: "Female" }, { v: "male", l: "Male" }].map(o => (
+              <button key={o.v} type="button" className="iq-chip" aria-pressed={voice === o.v} onClick={() => setVoice(o.v)}>{o.l}</button>
+            ))}
+          </div>
+        </section>
+
+        {/* 3 — The round */}
+        <section className="iq-card iq-glass" aria-labelledby="iq-s3">
+          <div className="iq-step-head"><span className="iq-step-num" aria-hidden="true">3</span><h2 className="iq-step-name" id="iq-s3">The round</h2></div>
+          <div className="iq-chips" role="group" aria-label="Round">
+            {ROUNDS.map(r => <button key={r.v} type="button" className="iq-chip" aria-pressed={round === r.v} onClick={() => setRound(r.v)}>{r.l}</button>)}
+          </div>
+          <div className="iq-note">{(ROUNDS.find(r => r.v === round) || {}).detail}</div>
+
+          <span className="iq-label">Focus areas <span>(optional — pick any)</span></span>
+          <div className="iq-chips" role="group" aria-label="Focus areas">
+            {FOCUS_OPTIONS.map(f => <button key={f} type="button" className="iq-chip" aria-pressed={focus.includes(f)} onClick={() => toggleFocus(f)}>{f}</button>)}
+          </div>
+          {focus.includes("Other") && <input value={customFocus} onChange={e => setCustomFocus(e.target.value.slice(0, 80))} placeholder="Type your focus area…" aria-label="Your focus area" className="iq-field" style={{ marginTop: 8 }} />}
+        </section>
       </div>
 
-      {/* INT-07: consent notice shown at (first) session start.
-          [PENDING LEGAL REVIEW] — placeholder copy only; final wording and the
-          retention windows are signed off by Legal outside this sprint. Recorded
-          with copy_version="v0-draft" so we can trace exactly what was shown. */}
-      {!consented && (
-        <div className="vc" style={{ marginTop: 14, borderLeft: "3px solid " + T.gold }}>
-          <div className="vc-h"><span className="vc-t">Before you begin</span></div>
-          <div className="vc-b">
-            <label style={{ display: "flex", gap: 10, alignItems: "flex-start", cursor: "pointer" }}>
-              <input type="checkbox" checked={consented} onChange={e => setConsented(e.target.checked)} style={{ marginTop: 3, width: 16, height: 16, flexShrink: 0, accentColor: T.navy }} />
-              <span style={{ fontSize: 13, color: T.muted, lineHeight: 1.6 }}>
-                {/* [PENDING LEGAL REVIEW] */}
-                I agree that InterviewIQ may process my interview responses to generate my
-                practice feedback and scorecard. My transcript and report are retained for a
-                limited period and I can download or delete my data any time from Settings.
-                {/* QA-06: "pending legal review" is an internal process marker, and it was
-                    being shown to students — asking them to consent under a notice that says
-                    on its face it is not approved. Dev-only now, matching the DRAFT · LEGAL
-                    PENDING pill this file already gates the same way. The COPY still needs
-                    legal sign-off; hiding the marker does not grant it. */}
-                {import.meta.env?.DEV && (
-                  <span style={{ color: T.subtle }}> (Draft notice — pending legal review.)</span>
-                )}
+      {/* A6: the session you are about to have, in one place, before you start.
+          Same fields as intake.SessionConfig.card() on the server; read from form
+          state because every field here is form-owned (FORM WINS). */}
+      <aside className="iq-side" aria-label="Your session">
+        <div className="iq-card iq-glass">
+          <h2 className="iq-panel-title">Your session</h2>
+          <div>
+            {summary.map(([k, v]) => <div key={k} className="iq-row"><span>{k}</span><span>{v || "—"}</span></div>)}
+          </div>
+
+          {/* INT-07: consent notice at (first) session start. [PENDING LEGAL REVIEW] —
+              placeholder copy; recorded with copy_version so we can trace what was shown. */}
+          {!consented && (
+            <label className="iq-consent">
+              <input type="checkbox" checked={consented} onChange={e => setConsented(e.target.checked)} />
+              <span>
+                I agree that InterviewIQ may process my answers to create my practice
+                feedback and scorecard. My transcript and report are kept for a limited
+                period, and I can download or delete my data any time from Settings.
+                {import.meta.env?.DEV && <span style={{ color: "var(--iq-dim)" }}> (Draft notice — pending legal review.)</span>}
               </span>
             </label>
-          </div>
-        </div>
-      )}
+          )}
 
-      {error && <div style={{ marginTop: 14, padding: "12px 16px", borderRadius: 10, background: T.redSoft, border: "1px solid #f5c6c2", color: T.red, fontSize: 13 }}>{error}</div>}
-      <button className="vbtn" style={{ marginTop: 16 }} onClick={handleStart} disabled={!consented}>Start Interview</button>
-      {!consented && <p style={{ textAlign: "center", fontSize: 12, color: T.subtle, marginTop: 8 }}>Please accept the notice above to begin.</p>}
-      <p style={{ textAlign: "center", fontSize: 12, color: T.subtle, marginTop: 10 }}>No judgement. No abuse. No matter how you answer.</p>
+          {error && <div className="iq-callout warn">{error}</div>}
+          <button type="button" className="iq-btn" onClick={handleStart} disabled={!consented}>
+            Start interview
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+          </button>
+          {!consented && <p className="iq-fine">Tick the box above to begin.</p>}
+          <p className="iq-fine">No judgement. Practise as many times as you like.</p>
+        </div>
+      </aside>
     </div>
   );
 }
@@ -4909,7 +4873,7 @@ function HistoryScreen({ onPickSession, onStartNew }) {
     })();
   }, []);
 
-  if (error) return <div style={{ padding: 40, textAlign: "center", fontFamily: T.font }}><div style={{ color: T.red, marginBottom: 12 }}>{error}</div><button onClick={onStartNew} className="mba-btn-primary">Back to setup</button></div>;
+  if (error) return <div style={{ padding: 40, textAlign: "center", fontFamily: T.font }}><div style={{ color: T.red, marginBottom: 12 }}>{error}</div><button onClick={onStartNew} className="mba-btn-primary">Start a new mock</button></div>;
   if (!items) return <div style={{ textAlign: "center", padding: 80, fontFamily: T.font }}><div className="mba-spinner" style={{ margin: "0 auto 14px" }} /><div style={{ color: T.muted }}>Loading your history...</div></div>;
 
   const filtered = tab === "all" ? items
@@ -5044,7 +5008,7 @@ function HistoryDetail({ sessionId, onBack }) {
 
   useEffect(() => { (async () => { try { setData(await fetchHistoryDetail(sessionId)); } catch (e) { setError(e.message); } })(); }, [sessionId]);
 
-  if (error) return <div style={{ padding: 40, fontFamily: T.font }}><button onClick={onBack} className="mba-btn-primary" style={{ marginBottom: 16 }}>← Back</button><div style={{ color: T.red }}>{error}</div></div>;
+  if (error) return <div style={{ padding: 40, fontFamily: T.font }}><div style={{ color: T.red }}>{error}</div></div>;
   if (!data) return <div style={{ textAlign: "center", padding: 80, fontFamily: T.font }}><div className="mba-spinner" style={{ margin: "0 auto 14px" }} /><div style={{ color: T.muted }}>Loading session...</div></div>;
 
   const s = data.session;
@@ -5055,7 +5019,6 @@ function HistoryDetail({ sessionId, onBack }) {
 
   return (
     <div style={{ fontFamily: T.font, width: "100%", boxSizing: "border-box", padding: "24px 28px" }}>
-      <button onClick={onBack} style={{ background: "none", border: "none", color: T.navy, fontWeight: 700, fontSize: 13, cursor: "pointer", padding: 0, marginBottom: 14, fontFamily: T.font }}>← Back to history</button>
 
       <div style={{ background: T.navy, borderRadius: 12, padding: "22px 28px", marginBottom: 16 }}>
         <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 8 }}>
@@ -5179,7 +5142,6 @@ function SettingsScreen({ onBack }) {
 
   return (
     <div style={{ fontFamily: T.font, width: "100%", boxSizing: "border-box", padding: "24px 28px", maxWidth: 720, margin: "0 auto" }}>
-      <button onClick={onBack} style={{ background: "none", border: "none", color: T.navy, fontWeight: 700, fontSize: 13, cursor: "pointer", padding: 0, marginBottom: 14, fontFamily: T.font }}>← Back</button>
 
       <div style={{ background: T.navy, borderRadius: 12, padding: "22px 28px", marginBottom: 16 }}>
         <div style={{ color: "#fff", fontWeight: 800, fontSize: 20 }}>Settings</div>
@@ -5440,9 +5402,9 @@ export default function App() {
     return (
       <>
         <style>{CSS}</style>
-        <div style={{ textAlign: "center", padding: "120px 20px", fontFamily: T.font }}>
-          <div className="mba-spinner" style={{ margin: "0 auto 14px" }} />
-          <div style={{ color: T.muted }}>Loading InterviewIQ...</div>
+        <div className="iq-page" style={{ textAlign: "center", paddingTop: 120 }}>
+          <div className="mba-spinner" style={{ margin: "0 auto 14px", borderColor: "var(--iq-line)", borderTopColor: "var(--iq-accent)" }} />
+          <div style={{ color: "var(--iq-dim)" }}>Loading InterviewIQ…</div>
         </div>
       </>
     );
@@ -5452,22 +5414,31 @@ export default function App() {
     <>
       <style>{CSS}</style>
       {screen !== "interview" && screen !== "resume" && (
-        /* QA-09: this padding read "16px 32px 8" — a unitless length, which is invalid CSS
-           everywhere except zero, so the browser dropped the WHOLE shorthand. On its own
-           that would only have meant no padding. What made it a 280px cream band is that
-           React reuses this <div> from the `screen === "loading"` branch above (same
-           position, same element type), and that branch sets `padding: "120px 20px"`.
-           React assigns the new value, the browser rejects it, and the loading screen's
-           120px top AND bottom simply stay: 120 + 42px button + 120 = the band — on every
-           screen, since the app always boots through "loading". One missing unit,
-           inherited. */
-        <div style={{ fontFamily: T.font, padding: "16px 32px 8px", display: "flex", gap: 14, alignItems: "center", justifyContent: "flex-end" }}>
-          {screen === "debrief" && <button className="iq-tab" onClick={restart}>+ New Mock</button>}
-          {screen !== "history" && <button className="iq-tab" onClick={() => { setHistoryDetailId(null); setScreen("history"); }}>History</button>}
-          {screen !== "settings" && <button className="iq-tab" onClick={() => setScreen("settings")}>Settings</button>}
+        /* Breadcrumb + band on every non-room screen. Their History / Settings /
+           New mock links used to sit in a bare tab row above the page. */
+        <div className="iq-page" style={{ paddingBottom: 0 }}>
+          <AgentHeader
+            crumbs={
+              screen === "setup" ? [{ label: "InterviewIQ" }]
+              : screen === "lobby" ? [{ label: "InterviewIQ", onClick: restart }, { label: "Get ready" }]
+              : screen === "debrief" ? [{ label: "InterviewIQ", onClick: restart }, { label: "Your readout" }]
+              : screen === "settings" ? [{ label: "InterviewIQ", onClick: () => setScreen("setup") }, { label: "Settings" }]
+              : historyDetailId ? [{ label: "InterviewIQ", onClick: () => { setHistoryDetailId(null); setScreen("setup"); } }, { label: "History", onClick: () => setHistoryDetailId(null) }, { label: "Session" }]
+              : [{ label: "InterviewIQ", onClick: () => setScreen("setup") }, { label: "History" }]
+            }
+            actions={<>
+              {screen === "debrief" && <button type="button" className="iq-btn" onClick={restart}>New mock</button>}
+              {(screen !== "history" || historyDetailId) && <button type="button" className="iq-btn ghost" onClick={() => { setHistoryDetailId(null); setScreen("history"); }}>History</button>}
+              {screen !== "settings" && <button type="button" className="iq-btn ghost" onClick={() => setScreen("settings")}>Settings</button>}
+            </>}
+          />
         </div>
       )}
-      {screen === "setup" && <SetupScreen userName={userName} onStart={handleConfigured} />}
+      {screen === "setup" && <div className="iq-page" style={{ paddingTop: 0 }}><SetupScreen userName={userName} onStart={handleConfigured} /></div>}
+      {["lobby", "debrief", "history", "settings"].includes(screen) && (
+        /* These screens keep their own white-card design; the sheet gives them
+           a light glass surface so they read on every LMS theme. */
+        <div className="iq-page" style={{ paddingTop: 0 }}><div className="iq-sheet">
       {screen === "lobby" && (
         <>
           {joinError && (
@@ -5506,12 +5477,14 @@ export default function App() {
             sessionMode={pendingConfig?.session_mode || DEFAULT_SESSION_MODE} />
         </>
       )}
-      {screen === "resume" && <ResumePrompt config={resumeCfg} onResume={doResume} onDiscard={restart} />}
-      {screen === "interview" && <InterviewScreen config={config} sessionId={sessionId} greeting={greeting} greetingSegments={greetingSegments} initialState={initialState} initialMessages={initialMessages} startedAt={startedAt} onEnd={() => setScreen("debrief")} onRestart={restart} />}
       {screen === "debrief" && <DebriefScreen config={config} sessionId={sessionId} onRestart={restart} onViewHistory={() => { setHistoryDetailId(null); setScreen("history"); }} />}
       {screen === "history" && !historyDetailId && <HistoryScreen onPickSession={(sid) => { setHistoryDetailId(sid); }} onStartNew={restart} />}
       {screen === "history" && historyDetailId && <HistoryDetail sessionId={historyDetailId} onBack={() => setHistoryDetailId(null)} />}
       {screen === "settings" && <SettingsScreen onBack={() => setScreen("setup")} />}
+        </div></div>
+      )}
+      {screen === "resume" && <ResumePrompt config={resumeCfg} onResume={doResume} onDiscard={restart} />}
+      {screen === "interview" && <InterviewScreen config={config} sessionId={sessionId} greeting={greeting} greetingSegments={greetingSegments} initialState={initialState} initialMessages={initialMessages} startedAt={startedAt} onEnd={() => setScreen("debrief")} onRestart={restart} />}
     </>
   );
 }

@@ -2,6 +2,10 @@ import React from "react";
 import ReactDOM from "react-dom/client";
 import App from "./App.jsx";
 import "./index.css";
+import { initLmsTheme } from "./lmsTheme.js";
+
+// Mirror the LMS theme (day / night / custom) before the first paint.
+initLmsTheme();
 
 // Dev-only token handoff receiver. The backend's GET /dev/login (development only)
 // 302-redirects here with the token in a URL fragment (#dev_token=<jwt>). localStorage
