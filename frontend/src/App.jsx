@@ -381,6 +381,19 @@ const T = {
   font: "'Plus Jakarta Sans', sans-serif",
 };
 
+// Glass tokens for the readout / history / settings screens. They follow the
+// LMS theme through the --iq-* variables that lmsTheme.js sets, so these
+// screens read on day, night and custom backgrounds alike.
+const G = {
+  ...T,
+  navy: "var(--iq-ink)", navyLight: "var(--iq-dim)", navyDeep: "var(--iq-ink)",
+  white: "var(--iq-glass-strong)", bg: "var(--iq-glass-soft)", border: "var(--iq-line)",
+  text: "var(--iq-ink)", muted: "var(--iq-dim)", subtle: "var(--iq-soft)",
+  greenSoft: "rgba(45,160,90,.14)", redSoft: "rgba(196,49,75,.12)", blueSoft: "rgba(var(--iq-accent-rgb),.14)",
+  goldSoft: "rgba(200,153,42,.14)", blue: "var(--iq-accent)",
+  font: "var(--rd-font-body, Inter, -apple-system, 'Segoe UI', sans-serif)",
+};
+
 // ── InterviewIQ brand tokens for spec-aligned components (rating, bands, calibration)
 const IQ = {
   navy: "#0B1628", gold: "#C8992A", teal: "#00C4A0", orange: "#E8521A",
@@ -394,11 +407,12 @@ const IQ = {
 const BAND_STYLE = {
   "Offer-Ready": { bg: IQ.gold, fg: IQ.cream },
   "Interview-Ready": { bg: IQ.teal, fg: IQ.cream },
-  "Building": { bg: IQ.buildingNavy, fg: IQ.cream },
+  // Mid blue, not navy: it must stay visible on the LMS night theme too.
+  "Building": { bg: "#3A6EA5", fg: IQ.cream },
   "Not Ready": { bg: IQ.orange, fg: IQ.cream },
   // Measurement-health gate: the pipeline failed, not the person. Navy, not orange —
   // this is "we couldn't measure", never "you fell short".
-  "Unrated": { bg: IQ.buildingNavy, fg: IQ.cream },
+  "Unrated": { bg: "#5B6B78", fg: IQ.cream },
 };
 
 // INT-02: calibration profile pill colour + coaching copy (never punitive).
@@ -1029,6 +1043,44 @@ const CSS = `
     .iq-side{position:static}
     .iq-chip{padding:0 14px;font-size:13.5px}
   }
+
+  /* ═══ Readout / history / settings on glass (scoped: .iq-themed) ═══ */
+  .iq-themed{color:var(--iq-ink);font-family:var(--rd-font-body,Inter,-apple-system,'Segoe UI',sans-serif)}
+  .iq-themed .rd-page{max-width:960px;padding:0}
+  .iq-themed > div{padding-left:0!important;padding-right:0!important}
+  .iq-themed .rd-card,.iq-themed .rd-navy,.iq-themed .vc,.iq-themed .mba-metric,.iq-themed .iq-hist-row{background:var(--iq-glass);border:1px solid var(--iq-border);border-radius:22px;
+    box-shadow:0 18px 50px rgba(0,0,0,.12),inset 0 1px 0 rgba(255,255,255,.18);-webkit-backdrop-filter:blur(34px) saturate(160%);backdrop-filter:blur(34px) saturate(160%)}
+  .iq-themed .mba-metric{border-radius:18px}
+  .iq-themed .mba-metric-green{border-left:3px solid #2DA05A}
+  .iq-themed .mba-metric-gold{border-left:3px solid #C8992A}
+  .iq-themed .mba-metric-red{border-left:3px solid #C4314B}
+  .iq-themed .vc:hover{border-color:var(--iq-border);box-shadow:0 18px 50px rgba(0,0,0,.14)}
+  .iq-themed .iq-hist-row:hover{background:var(--iq-glass-strong);border-color:var(--iq-accent)}
+  .iq-themed .rd-t,.iq-themed .vc-t,.iq-themed .rd-star summary,.iq-themed .mba-metric-value{color:var(--iq-ink)}
+  .iq-themed .vc-t,.iq-themed .rd-t,.iq-themed .rd-star summary{font-size:16px;font-weight:600}
+  .iq-themed .mba-metric-label,.iq-themed .vl{color:var(--iq-dim)}
+  .iq-themed .mba-metric-value{font-weight:600}
+  .iq-themed .rd-navy .rd-t,.iq-themed .rd-strip-l,.iq-themed .rd-sub{color:var(--iq-dim)}
+  .iq-themed .rd-strip-v,.iq-themed .rd-math-l{color:var(--iq-ink);font-family:inherit}
+  .iq-themed .rd-math-n,.iq-themed .rd-math summary{color:var(--iq-dim);font-family:inherit}
+  .iq-themed .rd-math summary:hover{color:var(--iq-ink)}
+  .iq-themed .rd-rule,.iq-themed .rd-math{border-top-color:var(--iq-divider)}
+  .iq-themed .rd-math-r{border-bottom-color:var(--iq-divider)}
+  .iq-themed .rd-chip,.iq-themed .rd-navy .rd-chip{background:var(--iq-glass-strong);color:var(--iq-ink);border:1px solid var(--iq-line);font-family:inherit;border-radius:999px}
+  .iq-themed .vbtn,.iq-themed .mba-btn-primary{border-radius:999px;color:var(--iq-accent-ink);font-family:inherit;
+    background:radial-gradient(70% 120% at 0% 40%,color-mix(in srgb,#fff 34%,transparent),transparent 70%),linear-gradient(120deg,var(--iq-accent),color-mix(in srgb,var(--iq-accent) 86%,#fff));
+    box-shadow:0 6px 18px rgba(var(--iq-accent-rgb),.3)}
+  .iq-themed .vbtn:hover,.iq-themed .mba-btn-primary:hover{filter:brightness(1.05)}
+  .iq-themed .mba-spinner{border-color:var(--iq-line);border-top-color:var(--iq-accent)}
+  .iq-themed .iq-tabs{border-bottom-color:var(--iq-divider)}
+  .iq-themed .iq-tab{color:var(--iq-dim);font-family:inherit}
+  .iq-themed .iq-tab:hover,.iq-themed .iq-tab-on{color:var(--iq-ink);border-bottom-color:var(--iq-accent)}
+  .iq-themed .mba-pill,.iq-themed .iq-pill{border-radius:999px}
+  .iq-themed .mba-pill-pass{background:rgba(45,160,90,.16);color:var(--iq-ink)}
+  .iq-themed .mba-pill-warn{background:rgba(200,153,42,.18);color:var(--iq-ink)}
+  .iq-themed .mba-pill-fail{background:rgba(196,49,75,.16);color:var(--iq-ink)}
+  .iq-themed .round-detail{background:var(--iq-glass-soft);color:var(--iq-dim);border-left-color:var(--iq-accent)}
+  .iq-themed .vi{background:var(--iq-glass-soft);color:var(--iq-ink);border:1px solid var(--iq-line);border-radius:14px;font-family:inherit}
 `;
 
 function Tip({ children, style = {} }) {
@@ -4303,7 +4355,7 @@ function RdCard({ title, titleColor, accent, profile, children }) {
 function RdMissing({ title, profile, children }) {
   return (
     <RdCard title={title} profile={profile}>
-      <div style={{ fontSize: 13, color: T.muted, fontFamily: IQ.sans, lineHeight: 1.6 }}>{children}</div>
+      <div style={{ fontSize: 13, color: G.muted, fontFamily: IQ.sans, lineHeight: 1.6 }}>{children}</div>
     </RdCard>
   );
 }
@@ -4344,20 +4396,20 @@ function SessionProfileStrip({ profile, early, scored }) {
               <span key={r} className="mba-pill" style={{ background: "rgba(0,196,160,.14)", color: IQ.teal }}>{r}</span>
             ))}
             {skipped.map((r) => (
-              <span key={r} className="mba-pill" style={{ background: "rgba(255,255,255,.06)", color: "rgba(255,255,255,.45)" }}>{r} — not reached</span>
+              <span key={r} className="mba-pill" style={{ background: "var(--iq-glass-soft)", color: "var(--iq-dim)" }}>{r} — not reached</span>
             ))}
             {covered.length === 0 && skipped.length === 0 && (
-              <span style={{ fontSize: 12, color: "rgba(255,255,255,.45)" }}>No rounds recorded.</span>
+              <span style={{ fontSize: 12, color: "var(--iq-dim)" }}>No rounds recorded.</span>
             )}
           </div>
           {skipped.length > 0 && (
-            <div style={{ fontSize: 12, color: "rgba(255,255,255,.5)", marginTop: 10, lineHeight: 1.55 }}>
+            <div style={{ fontSize: 12, color: "var(--iq-dim)", marginTop: 10, lineHeight: 1.55 }}>
               A round you didn&rsquo;t reach is not a round you failed. It isn&rsquo;t marked against your answers —
               it only means we saw less of you.
             </div>
           )}
           {early && (
-            <div style={{ fontSize: 12, color: "rgba(255,255,255,.55)", marginTop: 10, paddingTop: 10, borderTop: "1px solid rgba(255,255,255,.12)", lineHeight: 1.55 }}>
+            <div style={{ fontSize: 12, color: "var(--iq-dim)", marginTop: 10, paddingTop: 10, borderTop: "1px solid var(--iq-line)", lineHeight: 1.55 }}>
               {earlyWrapNote(early, scored)}
             </div>
           )}
@@ -4385,9 +4437,9 @@ function DeliveryBlock({ delivery, profile }) {
     return <RdMissing title="Delivery Profile" profile={profile}>{delivery.message || "Not enough spoken answers to read your delivery. Answer aloud next session and this fills in."}</RdMissing>;
   }
   const metric = (label, val, suffix) => (
-    <div className="mba-metric"><div className="mba-metric-label">{label}</div><div className="mba-metric-value" style={{ fontFamily: IQ.mono }}>{val ?? "—"}{suffix ? <span style={{ fontSize: 12, fontWeight: 400, color: T.subtle, fontFamily: IQ.sans }}>{suffix}</span> : null}</div></div>
+    <div className="mba-metric"><div className="mba-metric-label">{label}</div><div className="mba-metric-value" style={{ fontFamily: "inherit" }}>{val ?? "—"}{suffix ? <span style={{ fontSize: 12, fontWeight: 400, color: G.subtle, fontFamily: IQ.sans }}>{suffix}</span> : null}</div></div>
   );
-  const line = (t) => t ? <div style={{ fontSize: 13, lineHeight: 1.65, color: T.text, fontFamily: IQ.sans, marginBottom: 6 }}>{t}</div> : null;
+  const line = (t) => t ? <div style={{ fontSize: 13, lineHeight: 1.65, color: G.text, fontFamily: IQ.sans, marginBottom: 6 }}>{t}</div> : null;
   return (
     <RdCard title="Delivery Profile" profile={profile}>
       <div className="mba-grid-3" style={{ marginBottom: 14 }}>
@@ -4398,7 +4450,7 @@ function DeliveryBlock({ delivery, profile }) {
       {line(delivery.pace_verdict)}
       {line(delivery.filler_note)}
       {line(delivery.pause_note)}
-      {delivery.note && <div style={{ fontSize: 11, color: T.subtle, fontStyle: "italic", marginTop: 4 }}>{delivery.note}</div>}
+      {delivery.note && <div style={{ fontSize: 11, color: G.subtle, fontStyle: "italic", marginTop: 4 }}>{delivery.note}</div>}
     </RdCard>
   );
 }
@@ -4432,9 +4484,9 @@ function PresenceBlock({ presence, profile }) {
           ))}
         </div>
       )}
-      <div style={{ fontSize: 13, lineHeight: 1.65, color: T.text, fontFamily: IQ.sans }}>{p.coaching_note}</div>
+      <div style={{ fontSize: 13, lineHeight: 1.65, color: G.text, fontFamily: IQ.sans }}>{p.coaching_note}</div>
       {p.camera_signals_disabled && (
-        <div style={{ fontSize: 11, color: T.subtle, fontStyle: "italic", marginTop: 10 }}>
+        <div style={{ fontSize: 11, color: G.subtle, fontStyle: "italic", marginTop: 10 }}>
           You joined with your camera off, so camera cues were never measured — and are never counted against you.
         </div>
       )}
@@ -4452,26 +4504,26 @@ function PresenceMetricsSubBlock({ metrics }) {
   if (!metrics) return null;   // feature dark -> nothing here, card is unchanged
   const rows = metrics.metrics || [];
   return (
-    <div style={{ marginTop: 16, paddingTop: 14, borderTop: "1px solid " + T.border }}>
+    <div style={{ marginTop: 16, paddingTop: 14, borderTop: "1px solid " + G.border }}>
       <div style={{ display: "flex", alignItems: "baseline", gap: 8, flexWrap: "wrap", marginBottom: 10 }}>
-        <span style={{ fontSize: 12, fontWeight: 700, color: T.navy, fontFamily: IQ.sans, letterSpacing: ".01em" }}>On-camera presence</span>
+        <span style={{ fontSize: 12, fontWeight: 700, color: G.navy, fontFamily: IQ.sans, letterSpacing: ".01em" }}>On-camera presence</span>
         <span style={{ fontSize: 10, fontWeight: 700, textTransform: "uppercase", letterSpacing: ".06em", color: IQ.teal }}>Report only — not part of your score</span>
       </div>
       {!metrics.measured ? (
-        <div style={{ fontSize: 12, color: T.subtle, fontStyle: "italic", lineHeight: 1.6 }}>{metrics.note}</div>
+        <div style={{ fontSize: 12, color: G.subtle, fontStyle: "italic", lineHeight: 1.6 }}>{metrics.note}</div>
       ) : (
         <>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(120px, 1fr))", gap: 8, marginBottom: 12 }}>
             {rows.map((m) => (
-              <div key={m.id} style={{ background: T.bg, borderRadius: 8, padding: "8px 10px" }}>
-                <div style={{ fontSize: 10, fontWeight: 700, textTransform: "uppercase", letterSpacing: ".04em", color: T.subtle }}>{m.label}</div>
-                <div style={{ fontSize: 18, fontWeight: 500, color: T.navy, fontFamily: IQ.mono, marginTop: 2 }}>{m.display}</div>
+              <div key={m.id} style={{ background: G.bg, borderRadius: 8, padding: "8px 10px" }}>
+                <div style={{ fontSize: 10, fontWeight: 700, textTransform: "uppercase", letterSpacing: ".04em", color: G.subtle }}>{m.label}</div>
+                <div style={{ fontSize: 18, fontWeight: 500, color: G.navy, marginTop: 2 }}>{m.display}</div>
               </div>
             ))}
           </div>
           <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
             {rows.filter((m) => m.behaviour).map((m) => (
-              <div key={m.id} style={{ fontSize: 12.5, lineHeight: 1.6, color: T.text, fontFamily: IQ.sans }}>{m.behaviour}</div>
+              <div key={m.id} style={{ fontSize: 12.5, lineHeight: 1.6, color: G.text, fontFamily: IQ.sans }}>{m.behaviour}</div>
             ))}
           </div>
         </>
@@ -4538,7 +4590,7 @@ function ReadinessBlock({ d, profile }) {
             is "Unrated" and this note says so plainly — a verdict withheld is a promise
             kept, but only if the student can read WHY. */}
         {d.measurement && d.measurement.healthy === false && d.measurement.note && (
-          <div style={{ marginBottom: 14, padding: "10px 14px", borderRadius: 8, background: "rgba(255,255,255,.07)", border: "1px solid rgba(255,255,255,.18)", fontSize: 13, lineHeight: 1.6, color: "rgba(255,255,255,.85)" }}>
+          <div style={{ marginBottom: 14, padding: "10px 14px", borderRadius: 8, background: "var(--iq-glass-soft)", border: "1px solid var(--iq-line)", fontSize: 13, lineHeight: 1.6, color: "var(--iq-ink)" }}>
             {d.measurement.note}
           </div>
         )}
@@ -4546,9 +4598,9 @@ function ReadinessBlock({ d, profile }) {
           <div style={{ display: "inline-flex", alignItems: "center", padding: "10px 24px", borderRadius: 10, background: bandStyle.bg, color: bandStyle.fg, fontFamily: IQ.display, fontWeight: 700, letterSpacing: "-0.01em", fontSize: 26 }}>{band}</div>
           {score && (
             <div>
-              <div style={{ fontSize: 10, fontWeight: 700, textTransform: "uppercase", letterSpacing: ".08em", color: "rgba(255,255,255,.35)" }}>Benchmark</div>
-              <div style={{ fontFamily: IQ.mono, fontSize: 30, fontWeight: 500, color: "#fff", lineHeight: 1.15 }}>
-                {score.benchmark}<span style={{ fontSize: 14, color: "rgba(255,255,255,.4)" }}>/100</span>
+              <div style={{ fontSize: 10, fontWeight: 700, textTransform: "uppercase", letterSpacing: ".08em", color: "var(--iq-soft)" }}>Benchmark</div>
+              <div style={{ fontSize: 30, fontWeight: 500, color: "var(--iq-ink)", lineHeight: 1.15 }}>
+                {score.benchmark}<span style={{ fontSize: 14, color: "var(--iq-dim)" }}>/100</span>
               </div>
             </div>
           )}
@@ -4558,8 +4610,8 @@ function ReadinessBlock({ d, profile }) {
             unfair; a cap that names the next rung is a next session. */}
         {score && score.capped && score.gate_copy && (
           <div style={{ marginTop: 16, padding: "12px 16px", borderRadius: 10, background: "rgba(200,153,42,.13)", border: "1px solid rgba(200,153,42,.32)" }}>
-            <div style={{ fontFamily: IQ.mono, fontSize: 10, letterSpacing: ".1em", textTransform: "uppercase", color: IQ.gold, marginBottom: 5 }}>Band gate</div>
-            <div style={{ fontSize: 13, lineHeight: 1.6, color: "rgba(255,255,255,.92)" }}>{score.gate_copy}</div>
+            <div style={{ fontSize: 10, letterSpacing: ".1em", textTransform: "uppercase", color: IQ.gold, marginBottom: 5 }}>Band gate</div>
+            <div style={{ fontSize: 13, lineHeight: 1.6, color: "var(--iq-ink)" }}>{score.gate_copy}</div>
           </div>
         )}
 
@@ -4569,7 +4621,7 @@ function ReadinessBlock({ d, profile }) {
             <div style={{ display: "flex", gap: 14, flexWrap: "wrap" }}>
               {Object.entries(roundBands).map(([k, v]) => { const bs = BAND_STYLE[v] || BAND_STYLE["Not Ready"]; return (
                 <div key={k} style={{ display: "flex", flexDirection: "column", gap: 4, alignItems: "flex-start" }}>
-                  <span style={{ fontSize: 10, color: "rgba(255,255,255,.4)", fontWeight: 600, textTransform: "uppercase", letterSpacing: ".04em" }}>{ROUND_BAND_LABELS[k] || k}</span>
+                  <span style={{ fontSize: 10, color: "var(--iq-dim)", fontWeight: 600, textTransform: "uppercase", letterSpacing: ".04em" }}>{ROUND_BAND_LABELS[k] || k}</span>
                   <span style={{ padding: "3px 12px", borderRadius: 8, background: bs.bg, color: bs.fg, fontFamily: IQ.display, fontWeight: 700, fontSize: 13 }}>{v}</span>
                 </div>
               ); })}
@@ -4584,7 +4636,7 @@ function ReadinessBlock({ d, profile }) {
           <div className="rd-rule">
             <div className="rd-sub">Calibration — confidence vs. performance</div>
             {cal.sentence && (
-              <div style={{ fontSize: 14, color: "rgba(255,255,255,.9)", lineHeight: 1.6, marginBottom: 14 }}>{cal.sentence}</div>
+              <div style={{ fontSize: 14, color: "var(--iq-ink)", lineHeight: 1.6, marginBottom: 14 }}>{cal.sentence}</div>
             )}
             <div className="mba-grid-3" style={{ marginBottom: calCopy ? 14 : 0 }}>
               {[
@@ -4592,9 +4644,9 @@ function ReadinessBlock({ d, profile }) {
                 ["Avg Score", cal.avg_score, "/5"],
                 ["Delta", (cal.calibration_delta > 0 ? "+" : "") + cal.calibration_delta, ""],
               ].map(([label, val, suffix], i) => (
-                <div key={i} style={{ padding: "12px 14px", borderRadius: 10, background: "rgba(255,255,255,.06)", border: "1px solid rgba(255,255,255,.10)" }}>
-                  <div style={{ fontSize: 11, fontWeight: 700, color: "rgba(255,255,255,.5)", textTransform: "uppercase", letterSpacing: ".05em" }}>{label}</div>
-                  <div style={{ fontSize: 24, fontWeight: 500, color: "#fff", marginTop: 4, fontFamily: IQ.mono }}>{val}<span style={{ fontSize: 13, fontWeight: 400, color: "rgba(255,255,255,.5)", fontFamily: IQ.sans }}>{suffix}</span></div>
+                <div key={i} style={{ padding: "12px 14px", borderRadius: 10, background: "var(--iq-glass-soft)", border: "1px solid var(--iq-line)" }}>
+                  <div style={{ fontSize: 11, fontWeight: 700, color: "var(--iq-dim)", textTransform: "uppercase", letterSpacing: ".05em" }}>{label}</div>
+                  <div style={{ fontSize: 24, fontWeight: 500, color: "var(--iq-ink)", marginTop: 4 }}>{val}<span style={{ fontSize: 13, fontWeight: 400, color: "var(--iq-dim)", fontFamily: IQ.sans }}>{suffix}</span></div>
                 </div>
               ))}
             </div>
@@ -4613,10 +4665,10 @@ function ReadinessBlock({ d, profile }) {
             <div className="rd-sub">By competency</div>
             <div className="mba-grid-3">
               {ssEntries.map(([k, v]) => { const co = v >= 7 ? IQ.teal : v >= 5 ? IQ.gold : IQ.orange; return (
-                <div key={k} style={{ padding: "12px 14px", borderRadius: 10, background: "rgba(255,255,255,.06)", border: "1px solid rgba(255,255,255,.10)" }}>
-                  <div style={{ fontSize: 11, fontWeight: 700, color: "rgba(255,255,255,.5)", textTransform: "uppercase", letterSpacing: ".05em" }}>{pk(k)}</div>
-                  <div style={{ fontSize: 22, fontWeight: 500, color: "#fff", marginTop: 4, fontFamily: IQ.mono }}>{v}<span style={{ fontSize: 13, fontWeight: 400, color: "rgba(255,255,255,.5)", fontFamily: IQ.sans }}>/10</span></div>
-                  <div style={{ height: 4, borderRadius: 2, background: "rgba(255,255,255,.12)", marginTop: 8, overflow: "hidden" }}><div style={{ height: "100%", borderRadius: 2, width: Math.max(0, Math.min(100, v * 10)) + "%", background: co }} /></div>
+                <div key={k} style={{ padding: "12px 14px", borderRadius: 10, background: "var(--iq-glass-soft)", border: "1px solid var(--iq-line)" }}>
+                  <div style={{ fontSize: 11, fontWeight: 700, color: "var(--iq-dim)", textTransform: "uppercase", letterSpacing: ".05em" }}>{pk(k)}</div>
+                  <div style={{ fontSize: 22, fontWeight: 500, color: "var(--iq-ink)", marginTop: 4 }}>{v}<span style={{ fontSize: 13, fontWeight: 400, color: "var(--iq-dim)", fontFamily: IQ.sans }}>/10</span></div>
+                  <div style={{ height: 4, borderRadius: 2, background: "var(--iq-glass-soft)", marginTop: 8, overflow: "hidden" }}><div style={{ height: "100%", borderRadius: 2, width: Math.max(0, Math.min(100, v * 10)) + "%", background: co }} /></div>
                 </div>
               ); })}
             </div>
@@ -4636,8 +4688,8 @@ function DebriefScreen({ config, sessionId, onRestart, onViewHistory }) {
     setD(await endSession(sessionId));
   } catch (e) { setError(e.message); } })(); }, [sessionId]);
 
-  if (error) return <div className="vc" style={{ padding: 28, textAlign: "center" }}><div style={{ fontSize: 16, fontWeight: 700, color: T.navy, marginBottom: 8 }}>Could not generate report</div><div style={{ fontSize: 13, color: T.muted, marginBottom: 20 }}>{error}</div><button onClick={onRestart} className="mba-btn-primary">Start new session</button></div>;
-  if (!d) return <div style={{ textAlign: "center", padding: "80px 20px" }}><div className="mba-spinner" style={{ margin: "0 auto 16px" }} /><div style={{ fontSize: 16, fontWeight: 700, color: T.navy }}>Analyzing your interview...</div><div style={{ fontSize: 13, color: T.subtle, marginTop: 4 }}>Scoring each response against the STAR framework.</div></div>;
+  if (error) return <div className="vc" style={{ padding: 28, textAlign: "center" }}><div style={{ fontSize: 16, fontWeight: 700, color: G.navy, marginBottom: 8 }}>Could not generate report</div><div style={{ fontSize: 13, color: G.muted, marginBottom: 20 }}>{error}</div><button onClick={onRestart} className="mba-btn-primary">Start new session</button></div>;
+  if (!d) return <div style={{ textAlign: "center", padding: "80px 20px" }}><div className="mba-spinner" style={{ margin: "0 auto 16px" }} /><div style={{ fontSize: 16, fontWeight: 700, color: G.navy }}>Analyzing your interview...</div><div style={{ fontSize: 13, color: G.subtle, marginTop: 4 }}>Scoring each response against the STAR framework.</div></div>;
 
   // The strip always renders, so fall back to what the lobby knows if the server
   // sent no profile (a drifted or older backend). The context is never optional.
@@ -4657,7 +4709,7 @@ function DebriefScreen({ config, sessionId, onRestart, onViewHistory }) {
   const actions = (
     <div style={{ display: "flex", gap: 10 }}>
       <button onClick={onRestart} className="vbtn">Start Another Mock</button>
-      <button onClick={onViewHistory} className="vbtn" style={{ background: T.white, color: T.navy, border: "1.5px solid " + T.border }}>View History</button>
+      <button onClick={onViewHistory} className="vbtn" style={{ background: G.white, color: G.navy, border: "1.5px solid " + G.border }}>View History</button>
     </div>
   );
 
@@ -4671,17 +4723,17 @@ function DebriefScreen({ config, sessionId, onRestart, onViewHistory }) {
     return (
       <div className="rd-page">
         <SessionProfileStrip profile={profile} early={d.early_wrap} scored={false} />
-        <RdCard title="Insufficient evidence" profile={profile} accent={T.navy}>
-          <div style={{ fontSize: 15, fontWeight: 700, color: T.navy, lineHeight: 1.5, marginBottom: 8 }}>
+        <RdCard title="Insufficient evidence" profile={profile} accent={G.navy}>
+          <div style={{ fontSize: 15, fontWeight: 700, color: G.navy, lineHeight: 1.5, marginBottom: 8 }}>
             This session ended before there was enough to score.
           </div>
-          <div style={{ fontSize: 13, color: T.muted, lineHeight: 1.65 }}>
+          <div style={{ fontSize: 13, color: G.muted, lineHeight: 1.65 }}>
             {ev.copy || "A readiness band needs at least three substantive answers. That is a statement about the evidence, not about you — nothing has been marked against you, and the next attempt starts clean."}
           </div>
         </RdCard>
         <PresenceBlock presence={d.professional_presence} profile={profile} />
         <RdCard title="When to come back" profile={profile}>
-          <div style={{ fontSize: 13, color: T.text, lineHeight: 1.65, marginBottom: 14 }}>
+          <div style={{ fontSize: 13, color: G.text, lineHeight: 1.65, marginBottom: 14 }}>
             Whenever you have twenty quiet minutes. There is nothing to make up for here — there is just an interview you have not had yet.
           </div>
           {actions}
@@ -4697,18 +4749,18 @@ function DebriefScreen({ config, sessionId, onRestart, onViewHistory }) {
 
       {/* 2. THE VERDICT — one sentence, in the interviewer's own voice. No band here:
              the band lives once, in the Readiness block, at the bottom. */}
-      <RdCard title="Your readout" profile={profile} accent={T.navy}>
-        <div style={{ fontSize: 16, fontWeight: 700, color: T.navy, lineHeight: 1.5 }}>{d.one_line}</div>
+      <RdCard title="Your readout" profile={profile} accent={G.navy}>
+        <div style={{ fontSize: 16, fontWeight: 700, color: G.navy, lineHeight: 1.5 }}>{d.one_line}</div>
       </RdCard>
 
       {/* 3. WHAT WENT WELL — first, and in their own words. */}
       {strengths.length > 0 ? (
-        <RdCard title="What went well" titleColor={T.green} accent={T.green} profile={profile}>
+        <RdCard title="What went well" titleColor={G.green} accent={G.green} profile={profile}>
           {strengths.map((s, i) => (
-            <div key={i} style={{ marginBottom: i < strengths.length - 1 ? 14 : 0, paddingLeft: 14, borderLeft: "2px solid " + T.green }}>
+            <div key={i} style={{ marginBottom: i < strengths.length - 1 ? 14 : 0, paddingLeft: 14, borderLeft: "2px solid " + G.green }}>
               <div style={{ fontSize: 13, lineHeight: 1.65 }}>{s.strength}</div>
               {s.evidence && (
-                <div style={{ fontSize: 12, color: T.muted, fontStyle: "italic", marginTop: 5, lineHeight: 1.55 }}>
+                <div style={{ fontSize: 12, color: G.muted, fontStyle: "italic", marginTop: 5, lineHeight: 1.55 }}>
                   Your words: &ldquo;{s.evidence}&rdquo;
                 </div>
               )}
@@ -4727,42 +4779,42 @@ function DebriefScreen({ config, sessionId, onRestart, onViewHistory }) {
 
       {/* 6. THE FIXES THAT MATTER — each with something to do about it tomorrow. */}
       {gaps.length > 0 ? (
-        <RdCard title={`The ${gaps.length} ${gaps.length === 1 ? "fix" : "fixes"} that matter`} titleColor="#7a5e00" accent={T.gold} profile={profile}>
+        <RdCard title={`The ${gaps.length} ${gaps.length === 1 ? "fix" : "fixes"} that matter`} titleColor="#7a5e00" accent={G.gold} profile={profile}>
           {gaps.map((g, i) => (
-            <div key={i} style={{ marginBottom: 16, paddingBottom: i < gaps.length - 1 ? 14 : 0, borderBottom: i < gaps.length - 1 ? "1px solid " + T.border : "none" }}>
+            <div key={i} style={{ marginBottom: 16, paddingBottom: i < gaps.length - 1 ? 14 : 0, borderBottom: i < gaps.length - 1 ? "1px solid " + G.border : "none" }}>
               <div style={{ display: "flex", gap: 10, alignItems: "baseline" }}>
-                <span style={{ fontFamily: IQ.mono, fontSize: 12, fontWeight: 800, color: T.gold, flexShrink: 0 }}>{String(i + 1).padStart(2, "0")}</span>
-                <div style={{ fontSize: 14, fontWeight: 700, lineHeight: 1.5, color: T.text }}>{g.gap}</div>
+                <span style={{ fontSize: 12, fontWeight: 800, color: G.gold, flexShrink: 0 }}>{String(i + 1).padStart(2, "0")}</span>
+                <div style={{ fontSize: 14, fontWeight: 700, lineHeight: 1.5, color: G.text }}>{g.gap}</div>
               </div>
-              {g.cost && <div style={{ fontSize: 13, lineHeight: 1.6, color: T.muted, marginTop: 5, paddingLeft: 32 }}>{g.cost}</div>}
+              {g.cost && <div style={{ fontSize: 13, lineHeight: 1.6, color: G.muted, marginTop: 5, paddingLeft: 32 }}>{g.cost}</div>}
               {/* The worked example: their words -> the same idea said interview-ready ->
                   one drill. Nobody has ever gotten better from an adjective. Older rows
                   lack these fields and render exactly as before. */}
               {g.youSaid && (
-                <div style={{ marginTop: 10, marginLeft: 32, padding: "10px 14px", borderRadius: 8, background: T.bg, border: "1px solid " + T.border }}>
-                  <div style={{ fontFamily: IQ.mono, fontSize: 10, letterSpacing: ".1em", textTransform: "uppercase", color: T.subtle, marginBottom: 4 }}>You said</div>
-                  <div style={{ fontSize: 13, lineHeight: 1.6, color: T.muted, fontStyle: "italic" }}>&ldquo;{g.youSaid}&rdquo;</div>
+                <div style={{ marginTop: 10, marginLeft: 32, padding: "10px 14px", borderRadius: 8, background: G.bg, border: "1px solid " + G.border }}>
+                  <div style={{ fontSize: 10, letterSpacing: ".1em", textTransform: "uppercase", color: G.subtle, marginBottom: 4 }}>You said</div>
+                  <div style={{ fontSize: 13, lineHeight: 1.6, color: G.muted, fontStyle: "italic" }}>&ldquo;{g.youSaid}&rdquo;</div>
                 </div>
               )}
               {g.sayInstead && (
                 <div style={{ marginTop: 8, marginLeft: 32, padding: "10px 14px", borderRadius: 8, background: "#eef7f4", border: "1px solid " + IQ.teal }}>
-                  <div style={{ fontFamily: IQ.mono, fontSize: 10, letterSpacing: ".1em", textTransform: "uppercase", color: "#0a6b58", marginBottom: 4 }}>Say it like this</div>
+                  <div style={{ fontSize: 10, letterSpacing: ".1em", textTransform: "uppercase", color: "#0a6b58", marginBottom: 4 }}>Say it like this</div>
                   <div style={{ fontSize: 13, lineHeight: 1.6, color: "#0a4a3e", fontWeight: 600 }}>&ldquo;{g.sayInstead}&rdquo;</div>
                 </div>
               )}
               {g.drill && (
-                <div style={{ marginTop: 8, marginLeft: 32, fontSize: 13, lineHeight: 1.6, color: T.text }}>
-                  <span style={{ fontFamily: IQ.mono, fontSize: 10, letterSpacing: ".1em", textTransform: "uppercase", color: T.subtle, marginRight: 8 }}>10-min drill</span>
+                <div style={{ marginTop: 8, marginLeft: 32, fontSize: 13, lineHeight: 1.6, color: G.text }}>
+                  <span style={{ fontSize: 10, letterSpacing: ".1em", textTransform: "uppercase", color: G.subtle, marginRight: 8 }}>10-min drill</span>
                   {g.drill}
                 </div>
               )}
               {g.tryThisNextTime && (
-                <div style={{ marginTop: 10, marginLeft: 32, padding: "10px 14px", borderRadius: 8, background: IQ.cream, border: "1px solid " + T.gold }}>
-                  <div style={{ fontFamily: IQ.mono, fontSize: 10, letterSpacing: ".1em", textTransform: "uppercase", color: "#7a5e00", marginBottom: 4 }}>Try this next time</div>
+                <div style={{ marginTop: 10, marginLeft: 32, padding: "10px 14px", borderRadius: 8, background: "var(--iq-glass-soft)", border: "1px solid " + G.gold }}>
+                  <div style={{ fontSize: 10, letterSpacing: ".1em", textTransform: "uppercase", color: "#7a5e00", marginBottom: 4 }}>Try this next time</div>
                   <div style={{ fontSize: 13, lineHeight: 1.6, color: "#5a4500", fontWeight: 600 }}>{g.tryThisNextTime}</div>
                 </div>
               )}
-              {g.upskillizeCourse && <div style={{ fontSize: 12, color: T.navy, fontWeight: 700, marginTop: 8, paddingLeft: 32 }}>Study: {g.upskillizeCourse}</div>}
+              {g.upskillizeCourse && <div style={{ fontSize: 12, color: G.navy, fontWeight: 700, marginTop: 8, paddingLeft: 32 }}>Study: {g.upskillizeCourse}</div>}
             </div>
           ))}
         </RdCard>
@@ -4777,7 +4829,7 @@ function DebriefScreen({ config, sessionId, onRestart, onViewHistory }) {
         <RdCard title="Your 7-day action plan" profile={profile}>
           {(d.plan || []).map((p, i) => (
             <div key={i} style={{ display: "flex", gap: 12, marginBottom: 10 }}>
-              <div style={{ width: 26, height: 26, borderRadius: 6, flexShrink: 0, background: T.bg, display: "flex", alignItems: "center", justifyContent: "center", fontFamily: IQ.mono, fontSize: 12, fontWeight: 500, color: T.navy, border: "1px solid " + T.border }}>{i + 1}</div>
+              <div style={{ width: 26, height: 26, borderRadius: 6, flexShrink: 0, background: G.bg, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 12, fontWeight: 500, color: G.navy, border: "1px solid " + G.border }}>{i + 1}</div>
               <div style={{ fontSize: 13, lineHeight: 1.6, paddingTop: 3 }}>{p.replace(/^Day \d:\s*/, "")}</div>
             </div>
           ))}
@@ -4795,25 +4847,25 @@ function DebriefScreen({ config, sessionId, onRestart, onViewHistory }) {
           <div className="rd-b" style={{ paddingTop: 0 }}>
             {d.star_breakdown?.length > 0 && (
               <>
-                <div style={{ fontSize: 10, fontWeight: 700, textTransform: "uppercase", letterSpacing: ".08em", color: T.subtle, marginBottom: 12 }}>STAR breakdown</div>
+                <div style={{ fontSize: 10, fontWeight: 700, textTransform: "uppercase", letterSpacing: ".08em", color: G.subtle, marginBottom: 12 }}>STAR breakdown</div>
                 {d.star_breakdown.map((q, i) => (
-                  <div key={i} style={{ marginBottom: 16, paddingBottom: 14, borderBottom: i < d.star_breakdown.length - 1 ? "1px solid " + T.border : "none" }}>
-                    <div style={{ fontSize: 13, fontWeight: 700, color: T.navy, marginBottom: 8 }}>{q.question}</div>
+                  <div key={i} style={{ marginBottom: 16, paddingBottom: 14, borderBottom: i < d.star_breakdown.length - 1 ? "1px solid " + G.border : "none" }}>
+                    <div style={{ fontSize: 13, fontWeight: 700, color: G.navy, marginBottom: 8 }}>{q.question}</div>
                     <div style={{ display: "flex", gap: 6, flexWrap: "wrap", marginBottom: 6 }}>
-                      {["situation", "task", "action", "result"].map((key) => { const val = q[key] || 0; return <span key={key} className={"mba-pill " + (val >= 2 ? "mba-pill-pass" : val === 1 ? "mba-pill-warn" : "mba-pill-fail")} style={{ fontFamily: IQ.mono, fontWeight: 500 }}>{key[0].toUpperCase()} {val}/2</span>; })}
+                      {["situation", "task", "action", "result"].map((key) => { const val = q[key] || 0; return <span key={key} className={"mba-pill " + (val >= 2 ? "mba-pill-pass" : val === 1 ? "mba-pill-warn" : "mba-pill-fail")} style={{ fontWeight: 500 }}>{key[0].toUpperCase()} {val}/2</span>; })}
                     </div>
-                    <div style={{ fontSize: 12, color: T.muted, fontStyle: "italic", lineHeight: 1.55 }}>{q.note}</div>
+                    <div style={{ fontSize: 12, color: G.muted, fontStyle: "italic", lineHeight: 1.55 }}>{q.note}</div>
                   </div>
                 ))}
               </>
             )}
             {d.interviewer_thoughts?.length > 0 && (
-              <div style={{ marginTop: d.star_breakdown?.length > 0 ? 18 : 0, paddingTop: d.star_breakdown?.length > 0 ? 16 : 0, borderTop: d.star_breakdown?.length > 0 ? "1px solid " + T.border : "none" }}>
-                <div style={{ fontSize: 10, fontWeight: 700, textTransform: "uppercase", letterSpacing: ".08em", color: T.subtle, marginBottom: 12 }}>What the interviewer was thinking</div>
+              <div style={{ marginTop: d.star_breakdown?.length > 0 ? 18 : 0, paddingTop: d.star_breakdown?.length > 0 ? 16 : 0, borderTop: d.star_breakdown?.length > 0 ? "1px solid " + G.border : "none" }}>
+                <div style={{ fontSize: 10, fontWeight: 700, textTransform: "uppercase", letterSpacing: ".08em", color: G.subtle, marginBottom: 12 }}>What the interviewer was thinking</div>
                 {d.interviewer_thoughts.map((t, i) => (
                   <div key={i} style={{ marginBottom: 12 }}>
-                    <div style={{ fontSize: 11, color: T.subtle, textTransform: "uppercase" }}>Re: {t.answer}</div>
-                    <div style={{ fontSize: 13, fontStyle: "italic", marginTop: 2, paddingLeft: 12, borderLeft: "2px solid " + T.navy, lineHeight: 1.6 }}>&ldquo;{t.thought}&rdquo;</div>
+                    <div style={{ fontSize: 11, color: G.subtle, textTransform: "uppercase" }}>Re: {t.answer}</div>
+                    <div style={{ fontSize: 13, fontStyle: "italic", marginTop: 2, paddingLeft: 12, borderLeft: "2px solid " + G.navy, lineHeight: 1.6 }}>&ldquo;{t.thought}&rdquo;</div>
                   </div>
                 ))}
               </div>
@@ -4826,21 +4878,21 @@ function DebriefScreen({ config, sessionId, onRestart, onViewHistory }) {
       <RdCard title="When to come back" profile={profile}>
         {reattempt.days && (
           <div style={{ display: "flex", alignItems: "baseline", gap: 10, marginBottom: 8 }}>
-            <span style={{ fontFamily: IQ.mono, fontSize: 22, fontWeight: 500, color: T.navy }}>{reattempt.days}</span>
-            <span style={{ fontSize: 12, fontWeight: 700, textTransform: "uppercase", letterSpacing: ".06em", color: T.subtle }}>{reattempt.days === 1 ? "day" : "days"}</span>
+            <span style={{ fontSize: 22, fontWeight: 500, color: G.navy }}>{reattempt.days}</span>
+            <span style={{ fontSize: 12, fontWeight: 700, textTransform: "uppercase", letterSpacing: ".06em", color: G.subtle }}>{reattempt.days === 1 ? "day" : "days"}</span>
           </div>
         )}
-        <div style={{ fontSize: 13, color: T.text, lineHeight: 1.65 }}>{reattempt.copy || "Come back when you have twenty quiet minutes."}</div>
+        <div style={{ fontSize: 13, color: G.text, lineHeight: 1.65 }}>{reattempt.copy || "Come back when you have twenty quiet minutes."}</div>
         {d.next_focus && (
-          <div style={{ marginTop: 14, padding: "12px 16px", borderRadius: 8, background: T.bg, border: "1px solid " + T.border }}>
-            <div style={{ fontFamily: IQ.mono, fontSize: 10, letterSpacing: ".1em", textTransform: "uppercase", color: T.muted, marginBottom: 4 }}>Before your next mock</div>
-            <div style={{ fontSize: 14, fontWeight: 700, color: T.navy, lineHeight: 1.5 }}>{d.next_focus}</div>
+          <div style={{ marginTop: 14, padding: "12px 16px", borderRadius: 8, background: G.bg, border: "1px solid " + G.border }}>
+            <div style={{ fontSize: 10, letterSpacing: ".1em", textTransform: "uppercase", color: G.muted, marginBottom: 4 }}>Before your next mock</div>
+            <div style={{ fontSize: 14, fontWeight: 700, color: G.navy, lineHeight: 1.5 }}>{d.next_focus}</div>
           </div>
         )}
         {/* One closing line. Funny-but-sharp is allowed; quirky is not. It is the last
             thing they read, so it carries the whole point: this was practice, and
             practice is the only part of the process you control. */}
-        <div style={{ fontSize: 13, color: T.muted, lineHeight: 1.65, marginTop: 14, fontStyle: "italic" }}>
+        <div style={{ fontSize: 13, color: G.muted, lineHeight: 1.65, marginTop: 14, fontStyle: "italic" }}>
           Nobody has ever walked out of a real interview wishing they had rehearsed less.
         </div>
         <div style={{ marginTop: 16 }}>{actions}</div>
@@ -4873,8 +4925,8 @@ function HistoryScreen({ onPickSession, onStartNew }) {
     })();
   }, []);
 
-  if (error) return <div style={{ padding: 40, textAlign: "center", fontFamily: T.font }}><div style={{ color: T.red, marginBottom: 12 }}>{error}</div><button onClick={onStartNew} className="mba-btn-primary">Start a new mock</button></div>;
-  if (!items) return <div style={{ textAlign: "center", padding: 80, fontFamily: T.font }}><div className="mba-spinner" style={{ margin: "0 auto 14px" }} /><div style={{ color: T.muted }}>Loading your history...</div></div>;
+  if (error) return <div className="vc" style={{ padding: 32, textAlign: "center", maxWidth: 560, margin: "0 auto" }}><div style={{ color: G.text, fontSize: 15, marginBottom: 14 }}>{error}</div><button onClick={onStartNew} className="mba-btn-primary">Start a new mock</button></div>;
+  if (!items) return <div style={{ textAlign: "center", padding: 80, fontFamily: G.font }}><div className="mba-spinner" style={{ margin: "0 auto 14px" }} /><div style={{ color: G.muted }}>Loading your history...</div></div>;
 
   const filtered = tab === "all" ? items
     : tab === "completed" ? items.filter(i => i.status === "completed")
@@ -4885,13 +4937,13 @@ function HistoryScreen({ onPickSession, onStartNew }) {
   const totalMinutes = Math.round((summary.total_seconds || 0) / 60);
 
   return (
-    <div style={{ fontFamily: T.font, width: "100%", boxSizing: "border-box", padding: "24px 28px" }}>
-      <div style={{ background: T.navy, borderRadius: 12, padding: "22px 28px", marginBottom: 16, display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+    <div style={{ fontFamily: G.font, width: "100%", boxSizing: "border-box", padding: "24px 28px" }}>
+      <div style={{ background: "var(--iq-glass)", border: "1px solid var(--iq-border)", borderRadius: 22, padding: "20px 24px", marginBottom: 14, display: "flex", justifyContent: "space-between", alignItems: "center" }}>
         <div>
-          <div style={{ color: "#fff", fontWeight: 800, fontSize: 22, letterSpacing: "-.02em" }}>InterviewIQ History</div>
-          <div style={{ color: "rgba(255,255,255,.4)", fontSize: 12, marginTop: 2 }}>Every mock interview, scored and stored.</div>
+          <div style={{ color: "var(--iq-ink)", fontWeight: 800, fontSize: 22, letterSpacing: "-.02em" }}>InterviewIQ History</div>
+          <div style={{ color: "var(--iq-dim)", fontSize: 12, marginTop: 2 }}>Every mock interview, scored and stored.</div>
         </div>
-        <button onClick={onStartNew} className="mba-btn-primary" style={{ background: T.gold }}>+ New Mock</button>
+        <button onClick={onStartNew} className="mba-btn-primary">New mock</button>
       </div>
 
       {/* Item 7 — TREND OVER TROPHY. "Best Score" is gone, deliberately: it was a raw
@@ -4902,14 +4954,14 @@ function HistoryScreen({ onPickSession, onStartNew }) {
       <div className="mba-grid-3" style={{ marginBottom: 18 }}>
         <div className="mba-metric mba-metric-gold">
           <div className="mba-metric-label">Latest {summary.window || 3} — average</div>
-          <div className="mba-metric-value" style={{ fontFamily: IQ.mono, fontWeight: 500 }}>{summary.latest_average != null ? summary.latest_average : "—"}<span style={{ fontSize: 14, fontWeight: 400, color: T.subtle, fontFamily: IQ.sans }}>/100</span></div>
-          <div style={{ fontSize: 10, color: T.subtle, marginTop: 4 }}>Benchmark, not raw score</div>
+          <div className="mba-metric-value" style={{ fontWeight: 500 }}>{summary.latest_average != null ? summary.latest_average : "—"}<span style={{ fontSize: 14, fontWeight: 400, color: G.subtle, fontFamily: IQ.sans }}>/100</span></div>
+          <div style={{ fontSize: 10, color: G.subtle, marginTop: 4 }}>Benchmark, not raw score</div>
         </div>
-        <div className="mba-metric mba-metric-green"><div className="mba-metric-label">Where you are now</div><div className="mba-metric-value" style={{ fontFamily: IQ.display, fontSize: 20 }}>{summary.latest_band || "—"}</div><div style={{ fontSize: 10, color: T.subtle, marginTop: 4 }}>{trend.length > 0 ? TREND_COPY[trendDirection(trend.map(t => t.benchmark))] : "No scored sessions yet"}</div></div>
-        <div className="mba-metric"><div className="mba-metric-label">Total Sessions</div><div className="mba-metric-value" style={{ fontFamily: IQ.mono, fontWeight: 500 }}>{summary.total_sessions || 0}</div></div>
-        <div className="mba-metric"><div className="mba-metric-label">Scored</div><div className="mba-metric-value" style={{ color: T.green, fontFamily: IQ.mono, fontWeight: 500 }}>{summary.scored_sessions ?? 0}</div></div>
-        <div className="mba-metric"><div className="mba-metric-label">Completed</div><div className="mba-metric-value" style={{ fontFamily: IQ.mono, fontWeight: 500 }}>{summary.completed || 0}</div></div>
-        <div className="mba-metric"><div className="mba-metric-label">Total Practice Time</div><div className="mba-metric-value" style={{ fontFamily: IQ.mono, fontWeight: 500 }}>{totalMinutes}<span style={{ fontSize: 14, fontWeight: 400, color: T.subtle, fontFamily: IQ.sans }}> min</span></div></div>
+        <div className="mba-metric mba-metric-green"><div className="mba-metric-label">Where you are now</div><div className="mba-metric-value" style={{ fontFamily: IQ.display, fontSize: 20 }}>{summary.latest_band || "—"}</div><div style={{ fontSize: 10, color: G.subtle, marginTop: 4 }}>{trend.length > 0 ? TREND_COPY[trendDirection(trend.map(t => t.benchmark))] : "No scored sessions yet"}</div></div>
+        <div className="mba-metric"><div className="mba-metric-label">Total Sessions</div><div className="mba-metric-value" style={{ fontWeight: 500 }}>{summary.total_sessions || 0}</div></div>
+        <div className="mba-metric"><div className="mba-metric-label">Scored</div><div className="mba-metric-value" style={{ color: G.green, fontWeight: 500 }}>{summary.scored_sessions ?? 0}</div></div>
+        <div className="mba-metric"><div className="mba-metric-label">Completed</div><div className="mba-metric-value" style={{ fontWeight: 500 }}>{summary.completed || 0}</div></div>
+        <div className="mba-metric"><div className="mba-metric-label">Total Practice Time</div><div className="mba-metric-value" style={{ fontWeight: 500 }}>{totalMinutes}<span style={{ fontSize: 14, fontWeight: 400, color: G.subtle, fontFamily: IQ.sans }}> min</span></div></div>
       </div>
 
       {/* The benchmark trend, newest FLAGGED — so a glance lands on where they are, not
@@ -4924,10 +4976,10 @@ function HistoryScreen({ onPickSession, onStartNew }) {
                 const bs = BAND_STYLE[t.band] || BAND_STYLE["Not Ready"];
                 return (
                   <div key={i} style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 6, minWidth: 62, flexShrink: 0 }}>
-                    <div style={{ fontFamily: IQ.mono, fontSize: 12, fontWeight: 500, color: t.latest ? T.navy : T.muted }}>{t.benchmark}</div>
+                    <div style={{ fontSize: 12, fontWeight: 500, color: t.latest ? G.navy : G.muted }}>{t.benchmark}</div>
                     <div style={{ width: 26, height: Math.max(6, Math.round((t.benchmark / 100) * 84)), borderRadius: 4, background: bs.bg, opacity: t.latest ? 1 : 0.45 }} />
-                    <div style={{ fontSize: 9, color: T.subtle, textAlign: "center", lineHeight: 1.3 }}>{t.difficulty}<br />{t.duration_min}m</div>
-                    {t.latest && <span className="mba-pill" style={{ background: T.navy, color: "#fff", fontSize: 9 }}>LATEST</span>}
+                    <div style={{ fontSize: 9, color: G.subtle, textAlign: "center", lineHeight: 1.3 }}>{t.difficulty}<br />{t.duration_min}m</div>
+                    {t.latest && <span className="mba-pill" style={{ background: "var(--iq-accent)", color: "var(--iq-accent-ink)", fontSize: 9 }}>LATEST</span>}
                   </div>
                 );
               })}
@@ -4941,9 +4993,9 @@ function HistoryScreen({ onPickSession, onStartNew }) {
           <div className="vc-h"><span className="vc-t">Average benchmark by role</span></div>
           <div className="vc-b">
             {stats.by_role.map((r, i) => (
-              <div key={i} style={{ display: "flex", alignItems: "center", gap: 12, padding: "8px 0", borderBottom: i < stats.by_role.length - 1 ? "1px solid " + T.border : "none" }}>
-                <div style={{ flex: 1, fontSize: 13, color: T.navy, fontWeight: 600 }}>{r.role}</div>
-                <div style={{ fontSize: 11, color: T.subtle }}>{r.n} session{r.n === 1 ? "" : "s"}</div>
+              <div key={i} style={{ display: "flex", alignItems: "center", gap: 12, padding: "8px 0", borderBottom: i < stats.by_role.length - 1 ? "1px solid " + G.border : "none" }}>
+                <div style={{ flex: 1, fontSize: 13, color: G.navy, fontWeight: 600 }}>{r.role}</div>
+                <div style={{ fontSize: 11, color: G.subtle }}>{r.n} session{r.n === 1 ? "" : "s"}</div>
                 <div style={{ width: 60, textAlign: "right", fontSize: 13, fontWeight: 700, color: scoreColor(r.avg_score) }}>{r.avg_score != null ? Math.round(r.avg_score) : "—"}</div>
               </div>
             ))}
@@ -4959,24 +5011,24 @@ function HistoryScreen({ onPickSession, onStartNew }) {
       </div>
 
       {filtered.length === 0 ? (
-        <div style={{ textAlign: "center", padding: 40, color: T.muted, fontSize: 14 }}>No sessions in this category yet.</div>
+        <div style={{ textAlign: "center", padding: 40, color: G.muted, fontSize: 14 }}>No sessions in this category yet.</div>
       ) : filtered.map(s => {
         const tag = completionLabel(s.status, s.completion_type);
         const st = historyStatus(s);
-        const bs = BAND_STYLE[st.label] || { bg: T.bg, fg: T.navy };
+        const bs = BAND_STYLE[st.label] || { bg: G.bg, fg: G.navy };
         return (
           <div key={s.session_id} className="iq-hist-row" onClick={() => onPickSession(s.session_id)}>
             <div>
               <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 4 }}>
-                <span className="iq-pill" style={{ background: T.bg, color: T.navy }}>{s.round_label || s.round || "Full"}</span>
+                <span className="iq-pill" style={{ background: G.bg, color: G.navy }}>{s.round_label || s.round || "Full"}</span>
                 <span className="iq-pill" style={{ background: tag.bg, color: tag.fg }}>{tag.label}</span>
-                <span style={{ fontSize: 11, color: T.subtle }}>{fmtDate(s.started_at)}</span>
+                <span style={{ fontSize: 11, color: G.subtle }}>{fmtDate(s.started_at)}</span>
               </div>
-              <div style={{ fontSize: 14, fontWeight: 700, color: T.navy }}>{s.role} {s.company ? `— ${s.company}` : ""}</div>
-              <div style={{ fontSize: 12, color: T.muted, marginTop: 4 }}>
+              <div style={{ fontSize: 14, fontWeight: 700, color: G.navy }}>{s.role} {s.company ? `— ${s.company}` : ""}</div>
+              <div style={{ fontSize: 12, color: G.muted, marginTop: 4 }}>
                 {s.level} · {s.difficulty} · {s.mode === "coach" ? "Coach" : "Interview"} · planned {s.planned_duration_min} min · actual {fmtDuration(s.actual_duration_seconds)} · {s.user_message_count} answer{s.user_message_count === 1 ? "" : "s"}
               </div>
-              {s.one_line && <div style={{ fontSize: 12, color: T.muted, marginTop: 6, fontStyle: "italic" }}>"{s.one_line}"</div>}
+              {s.one_line && <div style={{ fontSize: 12, color: G.muted, marginTop: 6, fontStyle: "italic" }}>"{s.one_line}"</div>}
             </div>
             {/* Item 6 — EARLY EXITS ARE VISIBLE. A session that fell below the evidence
                 floor still appears, and it appears in navy and neutral: "Ended early —
@@ -4987,12 +5039,12 @@ function HistoryScreen({ onPickSession, onStartNew }) {
             <div style={{ textAlign: "right", minWidth: 92, flexShrink: 0 }}>
               {st.benchmark != null ? (
                 <>
-                  <div style={{ fontFamily: IQ.mono, fontSize: 26, fontWeight: 500, color: T.navy }}>{st.benchmark}</div>
-                  <div style={{ fontSize: 10, color: T.subtle, fontWeight: 600 }}>BENCHMARK</div>
+                  <div style={{ fontSize: 26, fontWeight: 500, color: G.navy }}>{st.benchmark}</div>
+                  <div style={{ fontSize: 10, color: G.subtle, fontWeight: 600 }}>BENCHMARK</div>
                   {st.label && <span className="iq-pill" style={{ background: bs.bg, color: bs.fg, marginTop: 5, display: "inline-block", fontFamily: IQ.display }}>{st.label}</span>}
                 </>
               ) : (
-                <div style={{ fontSize: 12, color: T.subtle, lineHeight: 1.4 }}>{st.label}</div>
+                <div style={{ fontSize: 12, color: G.subtle, lineHeight: 1.4 }}>{st.label}</div>
               )}
             </div>
           </div>
@@ -5008,8 +5060,8 @@ function HistoryDetail({ sessionId, onBack }) {
 
   useEffect(() => { (async () => { try { setData(await fetchHistoryDetail(sessionId)); } catch (e) { setError(e.message); } })(); }, [sessionId]);
 
-  if (error) return <div style={{ padding: 40, fontFamily: T.font }}><div style={{ color: T.red }}>{error}</div></div>;
-  if (!data) return <div style={{ textAlign: "center", padding: 80, fontFamily: T.font }}><div className="mba-spinner" style={{ margin: "0 auto 14px" }} /><div style={{ color: T.muted }}>Loading session...</div></div>;
+  if (error) return <div className="vc" style={{ padding: 28, maxWidth: 560, margin: "0 auto" }}><div style={{ color: G.text, fontSize: 15 }}>{error}</div></div>;
+  if (!data) return <div style={{ textAlign: "center", padding: 80, fontFamily: G.font }}><div className="mba-spinner" style={{ margin: "0 auto 14px" }} /><div style={{ color: G.muted }}>Loading session...</div></div>;
 
   const s = data.session;
   const d = data.debrief || {};
@@ -5018,15 +5070,15 @@ function HistoryDetail({ sessionId, onBack }) {
   const ss = d.subScores || {};
 
   return (
-    <div style={{ fontFamily: T.font, width: "100%", boxSizing: "border-box", padding: "24px 28px" }}>
+    <div style={{ fontFamily: G.font, width: "100%", boxSizing: "border-box", padding: "24px 28px" }}>
 
-      <div style={{ background: T.navy, borderRadius: 12, padding: "22px 28px", marginBottom: 16 }}>
+      <div style={{ background: "var(--iq-glass)", border: "1px solid var(--iq-border)", borderRadius: 22, padding: "20px 24px", marginBottom: 14 }}>
         <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 8 }}>
-          <span className="iq-pill" style={{ background: "rgba(184,150,11,.2)", color: T.gold }}>{s.round_label || s.round || "Full"}</span>
+          <span className="iq-pill" style={{ background: "rgba(184,150,11,.2)", color: G.gold }}>{s.round_label || s.round || "Full"}</span>
           <span className="iq-pill" style={{ background: tag.bg, color: tag.fg }}>{tag.label}</span>
         </div>
-        <div style={{ color: "#fff", fontSize: 20, fontWeight: 800 }}>{s.role} {s.company ? `— ${s.company}` : ""}</div>
-        <div style={{ color: "rgba(255,255,255,.5)", fontSize: 12, marginTop: 6 }}>
+        <div style={{ color: "var(--iq-ink)", fontSize: 20, fontWeight: 800 }}>{s.role} {s.company ? `— ${s.company}` : ""}</div>
+        <div style={{ color: "var(--iq-dim)", fontSize: 12, marginTop: 6 }}>
           {fmtDate(s.started_at)} · {s.level} · {s.difficulty} · planned {s.planned_duration_min} min · actual {fmtDuration(s.actual_duration_seconds)} · {s.user_message_count} answer{s.user_message_count === 1 ? "" : "s"}, {s.assistant_message_count} question{s.assistant_message_count === 1 ? "" : "s"}
         </div>
       </div>
@@ -5036,8 +5088,8 @@ function HistoryDetail({ sessionId, onBack }) {
       {st.benchmark == null && (
         <div className="vc" style={{ marginBottom: 16 }}>
           <div className="vc-b" style={{ paddingTop: 20 }}>
-            <div style={{ fontSize: 14, fontWeight: 700, color: T.navy, marginBottom: 6 }}>{st.label}</div>
-            <div style={{ fontSize: 13, color: T.muted, lineHeight: 1.6 }}>
+            <div style={{ fontSize: 14, fontWeight: 700, color: G.navy, marginBottom: 6 }}>{st.label}</div>
+            <div style={{ fontSize: 13, color: G.muted, lineHeight: 1.6 }}>
               {s.scored === false
                 ? "There wasn't enough here to score — a readiness band needs at least three substantive answers. Nothing was marked against you."
                 : "This session has no benchmark. The transcript below is exactly as it stood."}
@@ -5054,34 +5106,34 @@ function HistoryDetail({ sessionId, onBack }) {
                 as what it is: the rubric's read of the answers, before context. */}
             <div className="mba-metric mba-metric-gold">
               <div className="mba-metric-label">Benchmark</div>
-              <div className="mba-metric-value" style={{ fontFamily: IQ.mono, fontWeight: 500 }}>{st.benchmark}<span style={{ fontSize: 14, fontWeight: 400, color: T.subtle, fontFamily: IQ.sans }}>/100</span></div>
-              {st.label && <div style={{ fontSize: 12, color: T.navy, fontWeight: 700, marginTop: 4, fontFamily: IQ.display }}>{st.label}</div>}
-              {s.one_line && <div style={{ fontSize: 12, color: T.muted, marginTop: 6, fontStyle: "italic" }}>&ldquo;{s.one_line}&rdquo;</div>}
+              <div className="mba-metric-value" style={{ fontWeight: 500 }}>{st.benchmark}<span style={{ fontSize: 14, fontWeight: 400, color: G.subtle, fontFamily: IQ.sans }}>/100</span></div>
+              {st.label && <div style={{ fontSize: 12, color: G.navy, fontWeight: 700, marginTop: 4, fontFamily: IQ.display }}>{st.label}</div>}
+              {s.one_line && <div style={{ fontSize: 12, color: G.muted, marginTop: 6, fontStyle: "italic" }}>&ldquo;{s.one_line}&rdquo;</div>}
             </div>
             {s.overall != null && (
               <div className="mba-metric">
                 <div className="mba-metric-label">Raw answers</div>
-                <div className="mba-metric-value" style={{ fontFamily: IQ.mono, fontWeight: 500 }}>{s.overall}<span style={{ fontSize: 14, fontWeight: 400, color: T.subtle, fontFamily: IQ.sans }}>/100</span></div>
-                <div style={{ fontSize: 10, color: T.subtle, marginTop: 4, lineHeight: 1.4 }}>Before weighting for {s.difficulty} · {s.planned_duration_min} min</div>
+                <div className="mba-metric-value" style={{ fontWeight: 500 }}>{s.overall}<span style={{ fontSize: 14, fontWeight: 400, color: G.subtle, fontFamily: IQ.sans }}>/100</span></div>
+                <div style={{ fontSize: 10, color: G.subtle, marginTop: 4, lineHeight: 1.4 }}>Before weighting for {s.difficulty} · {s.planned_duration_min} min</div>
               </div>
             )}
             {Object.entries(ss).slice(0, 1).map(([k, v]) => (
-              <div key={k} className="mba-metric"><div className="mba-metric-label">{k}</div><div className="mba-metric-value" style={{ fontFamily: IQ.mono, fontWeight: 500 }}>{v}<span style={{ fontSize: 14, fontWeight: 400, color: T.subtle, fontFamily: IQ.sans }}>/10</span></div></div>
+              <div key={k} className="mba-metric"><div className="mba-metric-label">{k}</div><div className="mba-metric-value" style={{ fontWeight: 500 }}>{v}<span style={{ fontSize: 14, fontWeight: 400, color: G.subtle, fontFamily: IQ.sans }}>/10</span></div></div>
             ))}
           </div>
 
           {Object.keys(ss).length > 1 && (
             <div className="mba-grid-3" style={{ marginBottom: 16 }}>
               {Object.entries(ss).slice(1).map(([k, v]) => (
-                <div key={k} className="mba-metric"><div className="mba-metric-label">{k}</div><div className="mba-metric-value" style={{ fontFamily: IQ.mono, fontWeight: 500 }}>{v}<span style={{ fontSize: 14, fontWeight: 400, color: T.subtle, fontFamily: IQ.sans }}>/10</span></div></div>
+                <div key={k} className="mba-metric"><div className="mba-metric-label">{k}</div><div className="mba-metric-value" style={{ fontWeight: 500 }}>{v}<span style={{ fontSize: 14, fontWeight: 400, color: G.subtle, fontFamily: IQ.sans }}>/10</span></div></div>
               ))}
             </div>
           )}
 
           {(d.strengths?.length > 0 || d.gaps?.length > 0) && (
             <div className="mba-grid-2" style={{ marginBottom: 16 }}>
-              {d.strengths?.length > 0 && <div className="vc" style={{ borderLeft: "3px solid " + T.green }}><div className="vc-h"><span className="vc-t" style={{ color: T.green }}>What went well</span></div><div className="vc-b">{d.strengths.map(asStrength).map((x, i) => <div key={i} style={{ fontSize: 13, lineHeight: 1.6, marginBottom: 6 }}>• {x.strength}</div>)}</div></div>}
-              {d.gaps?.length > 0 && <div className="vc" style={{ borderLeft: "3px solid " + T.gold }}><div className="vc-h"><span className="vc-t" style={{ color: "#7a5e00" }}>Where to improve</span></div><div className="vc-b">{d.gaps.map((g, i) => <div key={i} style={{ marginBottom: 8 }}><div style={{ fontSize: 13 }}>{g.gap}</div>{g.upskillizeCourse && <div style={{ fontSize: 11, color: T.navy, fontWeight: 700, marginTop: 3 }}>Study: {g.upskillizeCourse}</div>}</div>)}</div></div>}
+              {d.strengths?.length > 0 && <div className="vc" style={{ borderLeft: "3px solid " + G.green }}><div className="vc-h"><span className="vc-t" style={{ color: G.green }}>What went well</span></div><div className="vc-b">{d.strengths.map(asStrength).map((x, i) => <div key={i} style={{ fontSize: 13, lineHeight: 1.6, marginBottom: 6 }}>• {x.strength}</div>)}</div></div>}
+              {d.gaps?.length > 0 && <div className="vc" style={{ borderLeft: "3px solid " + G.gold }}><div className="vc-h"><span className="vc-t" style={{ color: "#7a5e00" }}>Where to improve</span></div><div className="vc-b">{d.gaps.map((g, i) => <div key={i} style={{ marginBottom: 8 }}><div style={{ fontSize: 13 }}>{g.gap}</div>{g.upskillizeCourse && <div style={{ fontSize: 11, color: G.navy, fontWeight: 700, marginTop: 3 }}>Study: {g.upskillizeCourse}</div>}</div>)}</div></div>}
             </div>
           )}
         </>
@@ -5094,8 +5146,8 @@ function HistoryDetail({ sessionId, onBack }) {
             const isV = m.role === "assistant";
             return (
               <div key={i} style={{ display: "flex", gap: 10, flexDirection: isV ? "row" : "row-reverse" }}>
-                <div style={{ width: 28, height: 28, borderRadius: "50%", flexShrink: 0, display: "flex", alignItems: "center", justifyContent: "center", background: isV ? T.navy : T.border, color: isV ? "#fff" : T.navy, fontWeight: 800, fontSize: 10 }}>{isV ? "IQ" : "You"}</div>
-                <div style={{ padding: "10px 14px", borderRadius: isV ? "2px 10px 10px 10px" : "10px 2px 10px 10px", maxWidth: "78%", fontSize: 13, lineHeight: 1.6, background: isV ? T.white : T.navy, color: isV ? T.text : "#fff", border: isV ? "1px solid " + T.border : "none" }}>{isV ? renderMd(m.content) : m.content}</div>
+                <div style={{ width: 28, height: 28, borderRadius: "50%", flexShrink: 0, display: "flex", alignItems: "center", justifyContent: "center", background: isV ? "var(--iq-accent)" : "var(--iq-line)", color: isV ? "var(--iq-accent-ink)" : "var(--iq-ink)", fontWeight: 800, fontSize: 10 }}>{isV ? "IQ" : "You"}</div>
+                <div style={{ padding: "10px 14px", borderRadius: isV ? "2px 10px 10px 10px" : "10px 2px 10px 10px", maxWidth: "78%", fontSize: 13, lineHeight: 1.6, background: isV ? "var(--iq-glass-strong)" : "var(--iq-accent)", color: isV ? "var(--iq-ink)" : "var(--iq-accent-ink)", border: isV ? "1px solid " + G.border : "none" }}>{isV ? renderMd(m.content) : m.content}</div>
               </div>
             );
           })}
@@ -5141,41 +5193,41 @@ function SettingsScreen({ onBack }) {
   };
 
   return (
-    <div style={{ fontFamily: T.font, width: "100%", boxSizing: "border-box", padding: "24px 28px", maxWidth: 720, margin: "0 auto" }}>
+    <div style={{ fontFamily: G.font, width: "100%", boxSizing: "border-box", padding: "24px 28px", maxWidth: 720, margin: "0 auto" }}>
 
-      <div style={{ background: T.navy, borderRadius: 12, padding: "22px 28px", marginBottom: 16 }}>
-        <div style={{ color: "#fff", fontWeight: 800, fontSize: 20 }}>Settings</div>
-        <div style={{ color: "rgba(255,255,255,.5)", fontSize: 12, marginTop: 4 }}>Manage the data InterviewIQ holds for you.</div>
+      <div style={{ background: "var(--iq-glass)", border: "1px solid var(--iq-border)", borderRadius: 22, padding: "20px 24px", marginBottom: 14 }}>
+        <div style={{ color: "var(--iq-ink)", fontWeight: 800, fontSize: 20 }}>Settings</div>
+        <div style={{ color: "var(--iq-dim)", fontSize: 12, marginTop: 4 }}>Manage the data InterviewIQ holds for you.</div>
       </div>
 
       <div className="vc" style={{ marginBottom: 16 }}>
         <div className="vc-h"><span className="vc-t">Your data</span></div>
         <div className="vc-b">
           <div style={{ marginBottom: 18 }}>
-            <div style={{ fontSize: 14, fontWeight: 700, color: T.navy, marginBottom: 4 }}>Download my data</div>
-            <div style={{ fontSize: 13, color: T.muted, lineHeight: 1.6, marginBottom: 10 }}>Get a copy of everything we hold for you — your sessions, transcripts, confidence ratings, debriefs and consents — as a JSON file.</div>
+            <div style={{ fontSize: 14, fontWeight: 700, color: G.navy, marginBottom: 4 }}>Download my data</div>
+            <div style={{ fontSize: 13, color: G.muted, lineHeight: 1.6, marginBottom: 10 }}>Get a copy of everything we hold for you — your sessions, transcripts, confidence ratings, debriefs and consents — as a JSON file.</div>
             <button onClick={download} disabled={busy} className="vbtn" style={{ width: "auto", display: "inline-flex", opacity: busy ? 0.6 : 1 }}>Download my data</button>
           </div>
 
-          <div style={{ borderTop: "1px solid " + T.border, paddingTop: 18 }}>
-            <div style={{ fontSize: 14, fontWeight: 700, color: T.navy, marginBottom: 4 }}>Delete my data</div>
-            <div style={{ fontSize: 13, color: T.muted, lineHeight: 1.6, marginBottom: 10 }}>This removes all your interviews, transcripts and reports from InterviewIQ. Your data becomes inaccessible immediately and is permanently erased after a short recovery window. This cannot be undone.</div>
+          <div style={{ borderTop: "1px solid " + G.border, paddingTop: 18 }}>
+            <div style={{ fontSize: 14, fontWeight: 700, color: G.navy, marginBottom: 4 }}>Delete my data</div>
+            <div style={{ fontSize: 13, color: G.muted, lineHeight: 1.6, marginBottom: 10 }}>This removes all your interviews, transcripts and reports from InterviewIQ. Your data becomes inaccessible immediately and is permanently erased after a short recovery window. This cannot be undone.</div>
             {!confirming ? (
-              <button onClick={() => { setConfirming(true); setMsg(null); setError(null); }} disabled={busy} className="vbtn" style={{ width: "auto", display: "inline-flex", background: T.white, color: T.red, border: "1.5px solid " + T.red, opacity: busy ? 0.6 : 1 }}>Delete my data</button>
+              <button onClick={() => { setConfirming(true); setMsg(null); setError(null); }} disabled={busy} className="vbtn" style={{ width: "auto", display: "inline-flex", background: G.white, color: G.red, border: "1.5px solid " + G.red, opacity: busy ? 0.6 : 1 }}>Delete my data</button>
             ) : (
-              <div style={{ padding: "14px 16px", borderRadius: 10, background: T.redSoft, border: "1px solid #f5c6c2" }}>
-                <div style={{ fontSize: 13, fontWeight: 700, color: T.red, marginBottom: 4 }}>Are you sure?</div>
+              <div style={{ padding: "14px 16px", borderRadius: 10, background: G.redSoft, border: "1px solid #f5c6c2" }}>
+                <div style={{ fontSize: 13, fontWeight: 700, color: G.red, marginBottom: 4 }}>Are you sure?</div>
                 <div style={{ fontSize: 13, color: "#7a2018", lineHeight: 1.6, marginBottom: 12 }}>This permanently deletes all your InterviewIQ data. This action cannot be reversed.</div>
                 <div style={{ display: "flex", gap: 10 }}>
-                  <button onClick={doDelete} disabled={busy} className="vbtn" style={{ width: "auto", display: "inline-flex", background: T.red }}>Yes, delete everything</button>
-                  <button onClick={() => setConfirming(false)} disabled={busy} className="vbtn" style={{ width: "auto", display: "inline-flex", background: T.white, color: T.navy, border: "1.5px solid " + T.border }}>Cancel</button>
+                  <button onClick={doDelete} disabled={busy} className="vbtn" style={{ width: "auto", display: "inline-flex", background: G.red }}>Yes, delete everything</button>
+                  <button onClick={() => setConfirming(false)} disabled={busy} className="vbtn" style={{ width: "auto", display: "inline-flex", background: G.white, color: G.navy, border: "1.5px solid " + G.border }}>Cancel</button>
                 </div>
               </div>
             )}
           </div>
 
-          {msg && <div style={{ marginTop: 14, padding: "12px 16px", borderRadius: 10, background: T.greenSoft, color: T.green, fontSize: 13 }}>{msg}</div>}
-          {error && <div style={{ marginTop: 14, padding: "12px 16px", borderRadius: 10, background: T.redSoft, color: T.red, fontSize: 13 }}>{error}</div>}
+          {msg && <div style={{ marginTop: 14, padding: "12px 16px", borderRadius: 10, background: G.greenSoft, color: G.green, fontSize: 13 }}>{msg}</div>}
+          {error && <div style={{ marginTop: 14, padding: "12px 16px", borderRadius: 10, background: G.redSoft, color: G.red, fontSize: 13 }}>{error}</div>}
         </div>
       </div>
     </div>
@@ -5185,19 +5237,19 @@ function SettingsScreen({ onBack }) {
 // INT-06: shown on load when a stored session is idle > 30 min.
 function ResumePrompt({ config, onResume, onDiscard }) {
   return (
-    <div style={{ fontFamily: T.font, maxWidth: 460, margin: "80px auto", padding: "0 20px" }}>
+    <div style={{ fontFamily: G.font, maxWidth: 460, margin: "80px auto", padding: "0 20px" }}>
       <div className="vc" style={{ padding: 0 }}>
-        <div style={{ background: T.navy, borderRadius: "12px 12px 0 0", padding: "20px 24px" }}>
-          <div style={{ color: "#fff", fontWeight: 800, fontSize: 18 }}>You have an unfinished interview</div>
-          <div style={{ color: "rgba(255,255,255,.5)", fontSize: 13, marginTop: 4 }}>Resume or start fresh?</div>
+        <div style={{ background: "var(--iq-glass)", borderBottom: "1px solid var(--iq-divider)", borderRadius: "22px 22px 0 0", padding: "20px 24px" }}>
+          <div style={{ color: "var(--iq-ink)", fontWeight: 800, fontSize: 18 }}>You have an unfinished interview</div>
+          <div style={{ color: "var(--iq-dim)", fontSize: 13, marginTop: 4 }}>Resume or start fresh?</div>
         </div>
         <div style={{ padding: "20px 24px" }}>
-          <div style={{ fontSize: 13, color: T.muted, lineHeight: 1.6, marginBottom: 18 }}>
+          <div style={{ fontSize: 13, color: G.muted, lineHeight: 1.6, marginBottom: 18 }}>
             {config ? <>{config.role}{config.company ? ` — ${config.company}` : ""} · {config.level} · {config.duration_min} min</> : "A previous session was left open."}
           </div>
           <div style={{ display: "flex", gap: 10 }}>
             <button onClick={onResume} className="vbtn">Resume interview</button>
-            <button onClick={onDiscard} className="vbtn" style={{ background: T.white, color: T.navy, border: "1.5px solid " + T.border }}>Start fresh</button>
+            <button onClick={onDiscard} className="vbtn" style={{ background: G.white, color: G.navy, border: "1.5px solid " + G.border }}>Start fresh</button>
           </div>
         </div>
       </div>
@@ -5436,9 +5488,9 @@ export default function App() {
       )}
       {screen === "setup" && <div className="iq-page" style={{ paddingTop: 0 }}><SetupScreen userName={userName} onStart={handleConfigured} /></div>}
       {["lobby", "debrief", "history", "settings"].includes(screen) && (
-        /* These screens keep their own white-card design; the sheet gives them
-           a light glass surface so they read on every LMS theme. */
-        <div className="iq-page" style={{ paddingTop: 0 }}><div className="iq-sheet">
+        /* Readout, history, settings and the lobby on the same glass as setup;
+           .iq-themed re-skins their cards from the LMS theme tokens. */
+        <div className="iq-page" style={{ paddingTop: 0 }}><div className="iq-themed">
       {screen === "lobby" && (
         <>
           {joinError && (
@@ -5483,7 +5535,7 @@ export default function App() {
       {screen === "settings" && <SettingsScreen onBack={() => setScreen("setup")} />}
         </div></div>
       )}
-      {screen === "resume" && <ResumePrompt config={resumeCfg} onResume={doResume} onDiscard={restart} />}
+      {screen === "resume" && <div className="iq-page"><div className="iq-themed"><ResumePrompt config={resumeCfg} onResume={doResume} onDiscard={restart} /></div></div>}
       {screen === "interview" && <InterviewScreen config={config} sessionId={sessionId} greeting={greeting} greetingSegments={greetingSegments} initialState={initialState} initialMessages={initialMessages} startedAt={startedAt} onEnd={() => setScreen("debrief")} onRestart={restart} />}
     </>
   );

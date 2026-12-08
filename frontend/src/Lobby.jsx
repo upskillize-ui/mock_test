@@ -35,7 +35,7 @@ import { useEffect, useRef, useState } from "react";
 
 const IQ = {
   navy: "#0B1628", navy2: "#1a2744", teal: "#00C4A0", gold: "#C8992A", orange: "#E8521A",
-  sans: "'Plus Jakarta Sans', sans-serif",
+  sans: "var(--rd-font-body, Inter, -apple-system, 'Segoe UI', sans-serif)",
   mono: "'DM Mono', 'SFMono-Regular', Menlo, monospace",
 };
 
@@ -261,19 +261,19 @@ export default function Lobby({ name, role, onJoin, sessionMode = "AUDIO" }) {
   if (isText) {
     return (
       <div style={{ fontFamily: IQ.sans, width: "100%", boxSizing: "border-box",
-        minHeight: "calc(100vh - 70px)", background: IQ.navy, color: "#fff", display: "flex",
+        background: "var(--iq-glass)", border: "1px solid var(--iq-border)", borderRadius: 26, boxShadow: "0 18px 50px rgba(0,0,0,.12), inset 0 1px 0 rgba(255,255,255,.2)", WebkitBackdropFilter: "blur(34px) saturate(160%)", backdropFilter: "blur(34px) saturate(160%)", color: "var(--iq-ink)", display: "flex",
         alignItems: "center", justifyContent: "center", padding: "28px 20px" }}>
         <div style={{ width: "100%", maxWidth: 560, textAlign: "center" }}>
-          <div style={{ fontSize: 22, fontWeight: 800 }}>Ready to join?</div>
-          <div style={{ fontSize: 13, color: "rgba(255,255,255,.55)", marginTop: 5 }}>
+          <div style={{ fontSize: 24, fontWeight: 600 }}>Ready to join?</div>
+          <div style={{ fontSize: 13, color: "var(--iq-dim)", marginTop: 5 }}>
             {role ? `${role} interview` : "Interview"} — you're answering by typing.
           </div>
 
           <div style={{ margin: "22px 0", padding: "18px 20px", borderRadius: 12,
-            background: "rgba(255,255,255,.04)", border: "1px solid rgba(255,255,255,.10)",
+            background: "var(--iq-glass-strong)", border: "1px solid var(--iq-border)",
             display: "flex", alignItems: "center", gap: 12, textAlign: "left" }}>
-            <IconKeyboard size={22} style={{ color: IQ.teal, flexShrink: 0 }} />
-            <div style={{ fontSize: 13, color: "rgba(255,255,255,.78)", lineHeight: 1.5 }}>
+            <IconKeyboard size={22} style={{ color: "var(--iq-accent)", flexShrink: 0 }} />
+            <div style={{ fontSize: 13, color: "var(--iq-ink)", lineHeight: 1.5 }}>
               {/* QA-03: this used to promise "Every question is timed the same way" — which
                   was true, and was the problem: an identical clock in a mode you READ is not
                   an identical experience. TEXT deadlines now count only true inactivity, so
@@ -287,23 +287,21 @@ export default function Lobby({ name, role, onJoin, sessionMode = "AUDIO" }) {
 
           {/* QA-06: what happens to what they type. TEXT had no consent copy at all. */}
           <div style={{ margin: "0 0 20px", padding: "14px 16px", borderRadius: 12,
-            background: "rgba(255,255,255,.04)", border: "1px solid rgba(255,255,255,.10)",
+            background: "var(--iq-glass-strong)", border: "1px solid var(--iq-border)",
             textAlign: "left" }}>
-            <div style={{ fontSize: 13, fontWeight: 800, marginBottom: 6 }}>Before you join</div>
-            <p style={{ fontSize: 12.5, lineHeight: 1.6, color: "rgba(255,255,255,.72)", margin: 0 }}>
+            <div style={{ fontSize: 15, fontWeight: 600, marginBottom: 6 }}>Before you join</div>
+            <p style={{ fontSize: 12.5, lineHeight: 1.6, color: "var(--iq-dim)", margin: 0 }}>
               {CONSENT_COPY_TEXT}
             </p>
             {import.meta.env?.DEV && (
-              <div style={{ fontSize: 10, color: "rgba(255,255,255,.35)", marginTop: 9, fontFamily: IQ.mono }}>
+              <div style={{ fontSize: 10, color: "var(--iq-soft)", marginTop: 9, fontFamily: IQ.mono }}>
                 DRAFT NOTICE — PENDING LEGAL REVIEW
               </div>
             )}
           </div>
 
           <button onClick={() => onJoin({ mic: false, camera: false })}
-            style={{ width: "100%", padding: "13px 18px", borderRadius: 10, border: "none",
-              background: IQ.teal, color: IQ.navy, fontWeight: 800, fontSize: 15,
-              fontFamily: IQ.sans, cursor: "pointer" }}>
+            style={{ ...btnPrimary, justifyContent: "center", fontSize: 15 }}>
             Join interview
           </button>
         </div>
@@ -317,13 +315,13 @@ export default function Lobby({ name, role, onJoin, sessionMode = "AUDIO" }) {
     // there is no padding left to cancel, and those numbers were pulling the whole screen
     // 28px off both edges and putting a horizontal scrollbar on the pre-flight at every
     // width. Full bleed is what a plain 100%-wide block already does here.
-    <div style={{ fontFamily: IQ.sans, width: "100%", boxSizing: "border-box", minHeight: "calc(100vh - 70px)",
-      background: IQ.navy, color: "#fff", display: "flex", alignItems: "center",
+    <div style={{ fontFamily: IQ.sans, width: "100%", boxSizing: "border-box",
+      background: "var(--iq-glass)", border: "1px solid var(--iq-border)", borderRadius: 26, boxShadow: "0 18px 50px rgba(0,0,0,.12), inset 0 1px 0 rgba(255,255,255,.2)", WebkitBackdropFilter: "blur(34px) saturate(160%)", backdropFilter: "blur(34px) saturate(160%)", color: "var(--iq-ink)", display: "flex", alignItems: "center",
       justifyContent: "center", padding: "28px 20px" }}>
       <div style={{ width: "100%", maxWidth: 900 }}>
         <div style={{ textAlign: "center", marginBottom: 22 }}>
-          <div style={{ fontSize: 22, fontWeight: 800 }}>Ready to join?</div>
-          <div style={{ fontSize: 13, color: "rgba(255,255,255,.55)", marginTop: 5 }}>
+          <div style={{ fontSize: 24, fontWeight: 600 }}>Ready to join?</div>
+          <div style={{ fontSize: 13, color: "var(--iq-dim)", marginTop: 5 }}>
             {role ? `${role} interview` : "Interview"} — check your setup before you go in.
           </div>
         </div>
@@ -370,13 +368,13 @@ export default function Lobby({ name, role, onJoin, sessionMode = "AUDIO" }) {
                 {/* Mic check (item 5). Skipped entirely in text mode — with the mic off
                     there is nothing to check. */}
                 <div style={{ marginTop: 14, textAlign: "center" }}>
-                  <div style={{ fontSize: 12, color: "rgba(255,255,255,.6)", marginBottom: 7 }}>
+                  <div style={{ fontSize: 12, color: "var(--iq-dim)", marginBottom: 7 }}>
                     {!mic ? "Mic is off — you can type your answers."
                       : testState === "testing" ? "Listening… say a full sentence."
                       : micOk ? "Mic check passed — you're good to go."
                       : "Say something — the bar should move."}
                   </div>
-                  <div style={{ height: 6, borderRadius: 3, background: "rgba(255,255,255,.10)", overflow: "hidden" }}>
+                  <div style={{ height: 6, borderRadius: 3, background: "var(--iq-line)", overflow: "hidden" }}>
                     <div style={{ height: "100%", width: `${Math.round((mic ? level : 0) * 100)}%`,
                       background: micOk ? IQ.teal : IQ.gold, transition: "width .08s linear" }} />
                   </div>
@@ -388,29 +386,29 @@ export default function Lobby({ name, role, onJoin, sessionMode = "AUDIO" }) {
                   )}
 
                   {mic && testState === "testing" && (
-                    <div style={{ marginTop: 12, fontSize: 13, color: "#fff", fontFamily: IQ.mono,
+                    <div style={{ marginTop: 12, fontSize: 13, color: "var(--iq-ink)",
                       minHeight: 20, textAlign: "left", padding: "8px 12px", borderRadius: 8,
                       background: "rgba(0,196,160,.10)", border: "1px solid rgba(0,196,160,.30)" }}>
-                      <span style={{ color: IQ.teal, fontSize: 11, letterSpacing: ".08em", marginRight: 8 }}>YOU</span>
-                      {heardText || <span style={{ color: "rgba(255,255,255,.5)" }}>listening…</span>}
+                      <span style={{ color: "var(--iq-accent)", fontSize: 11, fontWeight: 700, letterSpacing: ".08em", marginRight: 8 }}>YOU</span>
+                      {heardText || <span style={{ color: "var(--iq-dim)" }}>listening…</span>}
                     </div>
                   )}
 
                   {mic && testState === "result" && (
                     <div style={{ marginTop: 12 }}>
-                      <div style={{ fontSize: 13, color: "#fff", lineHeight: 1.5, textAlign: "left",
-                        padding: "10px 12px", borderRadius: 8, background: "rgba(255,255,255,.05)",
-                        border: "1px solid rgba(255,255,255,.10)" }}>
+                      <div style={{ fontSize: 13, color: "var(--iq-ink)", lineHeight: 1.5, textAlign: "left",
+                        padding: "10px 12px", borderRadius: 8, background: "var(--iq-glass-strong)",
+                        border: "1px solid var(--iq-border)" }}>
                         {PREFLIGHT_SR
                           ? (heardText
-                              ? <>We heard: <span style={{ fontFamily: IQ.mono, color: IQ.teal }}>&ldquo;{heardText}&rdquo;</span>. Sound right?</>
+                              ? <>We heard: <span style={{ fontWeight: 600, color: "var(--iq-accent)" }}>&ldquo;{heardText}&rdquo;</span>. Sound right?</>
                               : <>We didn&apos;t catch any words — check your mic is close, then try again.</>)
                           : (peakRef.current > 0.02
                               ? <>Your mic is picking you up clearly.</>
                               : <>We couldn&apos;t hear you — check your mic is close, then try again.</>)}
                       </div>
                       {noisy && (
-                        <div style={{ marginTop: 8, fontSize: 12, color: IQ.gold, lineHeight: 1.5, textAlign: "left" }}>
+                        <div style={{ marginTop: 8, fontSize: 12, color: "#B07D12", lineHeight: 1.5, textAlign: "left" }}>
                           Your surroundings are quite noisy — a quieter spot will help the interviewer hear you.
                         </div>
                       )}
@@ -424,7 +422,7 @@ export default function Lobby({ name, role, onJoin, sessionMode = "AUDIO" }) {
 
                   {/* Range guidance (item 11). */}
                   {mic && (
-                    <div style={{ marginTop: 12, fontSize: 11.5, color: "rgba(255,255,255,.45)", lineHeight: 1.5 }}>
+                    <div style={{ marginTop: 12, fontSize: 11.5, color: "var(--iq-dim)", lineHeight: 1.5 }}>
                       Best within arm&apos;s reach of your mic, in a quiet room.
                     </div>
                   )}
@@ -436,16 +434,16 @@ export default function Lobby({ name, role, onJoin, sessionMode = "AUDIO" }) {
           {/* ── Consent / join panel ── */}
           <div style={{ flex: "1 1 320px", minWidth: 280, maxWidth: 380, display: "flex",
             flexDirection: "column", justifyContent: "center" }}>
-            <div style={{ background: "rgba(255,255,255,.05)", border: "1px solid rgba(255,255,255,.10)",
+            <div style={{ background: "var(--iq-glass-strong)", border: "1px solid var(--iq-border)",
               borderRadius: 14, padding: "18px 18px" }}>
-              <div style={{ fontSize: 14, fontWeight: 800, marginBottom: 8 }}>Before you join</div>
-              <p style={{ fontSize: 13, lineHeight: 1.65, color: "rgba(255,255,255,.8)", margin: 0 }}>
+              <div style={{ fontSize: 16, fontWeight: 600, marginBottom: 8 }}>Before you join</div>
+              <p style={{ fontSize: 13, lineHeight: 1.65, color: "var(--iq-ink)", margin: 0 }}>
                 {isVideo ? CONSENT_COPY_MIC_CAMERA : CONSENT_COPY_MIC}
               </p>
               {/* QA-04: the attention-cue copy is about a camera, so it belongs to the mode
                   that has one. AUDIO showed it on every pre-flight. */}
               {isVideo && (phase === "ask" || camera) && (
-                <p style={{ fontSize: 12.5, lineHeight: 1.6, color: "rgba(255,255,255,.6)", marginTop: 10 }}>
+                <p style={{ fontSize: 12.5, lineHeight: 1.6, color: "var(--iq-dim)", marginTop: 10 }}>
                   {CONSENT_COPY_CAMERA}
                 </p>
               )}
@@ -454,7 +452,7 @@ export default function Lobby({ name, role, onJoin, sessionMode = "AUDIO" }) {
                   notice learns nothing except that we are not sure. The copy itself is
                   unchanged and STILL PENDING: this hides the marker, not the obligation. */}
               {import.meta.env?.DEV && (
-                <div style={{ fontSize: 10, color: "rgba(255,255,255,.35)", marginTop: 10, fontFamily: IQ.mono }}>
+                <div style={{ fontSize: 10, color: "var(--iq-soft)", marginTop: 10, fontFamily: IQ.mono }}>
                   DRAFT NOTICE — PENDING LEGAL REVIEW
                 </div>
               )}
@@ -493,11 +491,11 @@ export default function Lobby({ name, role, onJoin, sessionMode = "AUDIO" }) {
               )}
 
               {notice && (
-                <div style={{ marginTop: 12, fontSize: 12, lineHeight: 1.55, color: IQ.gold }}>{notice}</div>
+                <div style={{ marginTop: 12, fontSize: 12, lineHeight: 1.55, color: "#B07D12" }}>{notice}</div>
               )}
               {phase === "ready" && !mic && !camera && (
-                <div style={{ marginTop: 10, fontSize: 12, color: "rgba(255,255,255,.55)" }}>
-                  Joining in <strong style={{ color: "#fff" }}>type-only</strong> mode — every question can be typed.
+                <div style={{ marginTop: 10, fontSize: 12, color: "var(--iq-dim)" }}>
+                  Joining in <strong style={{ color: "var(--iq-ink)" }}>type-only</strong> mode — every question can be typed.
                 </div>
               )}
             </div>
@@ -511,18 +509,21 @@ export default function Lobby({ name, role, onJoin, sessionMode = "AUDIO" }) {
 const pill = (on) => ({
   display: "inline-flex", alignItems: "center", justifyContent: "center",
   width: 46, height: 46, borderRadius: "50%", cursor: "pointer",
-  border: "1px solid " + (on ? "rgba(255,255,255,.18)" : IQ.orange),
-  background: on ? "rgba(255,255,255,.08)" : IQ.orange,
-  color: "#fff", transition: "all .15s",
+  border: "1px solid " + (on ? "color-mix(in srgb, var(--iq-ink) 18%, transparent)" : IQ.orange),
+  background: on ? "var(--iq-glass-strong)" : IQ.orange,
+  color: on ? "var(--iq-ink)" : "#fff", transition: "all .15s",
 });
 
+// Same pill buttons as the rest of the LMS: accent gradient + glass ghost.
 const btnPrimary = {
-  display: "flex", alignItems: "center", gap: 8, width: "100%", padding: "11px 16px",
-  borderRadius: 10, border: "none", background: IQ.teal, color: IQ.navy,
-  fontSize: 14, fontWeight: 800, cursor: "pointer", fontFamily: IQ.sans,
+  display: "flex", alignItems: "center", gap: 8, width: "100%", minHeight: 46, padding: "0 18px",
+  borderRadius: 999, border: "none", color: "var(--iq-accent-ink)",
+  background: "radial-gradient(70% 120% at 0% 40%, color-mix(in srgb, #fff 34%, transparent), transparent 70%), linear-gradient(120deg, var(--iq-accent), color-mix(in srgb, var(--iq-accent) 86%, #fff))",
+  boxShadow: "0 6px 18px rgba(var(--iq-accent-rgb), .32)",
+  fontSize: 14.5, fontWeight: 700, cursor: "pointer", fontFamily: IQ.sans,
 };
 const btnGhost = {
-  display: "flex", alignItems: "center", gap: 8, width: "100%", padding: "11px 16px",
-  borderRadius: 10, border: "1px solid rgba(255,255,255,.18)", background: "transparent",
-  color: "#fff", fontSize: 14, fontWeight: 700, cursor: "pointer", fontFamily: IQ.sans,
+  display: "flex", alignItems: "center", gap: 8, width: "100%", minHeight: 46, padding: "0 18px",
+  borderRadius: 999, border: "1px solid color-mix(in srgb, var(--iq-ink) 18%, transparent)", background: "var(--iq-glass-strong)",
+  color: "var(--iq-ink)", fontSize: 14.5, fontWeight: 600, cursor: "pointer", fontFamily: IQ.sans,
 };
