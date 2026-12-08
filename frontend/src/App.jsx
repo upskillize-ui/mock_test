@@ -389,6 +389,7 @@ const G = {
   navy: "var(--iq-ink)", navyLight: "var(--iq-dim)", navyDeep: "var(--iq-ink)",
   white: "var(--iq-glass-strong)", bg: "var(--iq-glass-soft)", border: "var(--iq-line)",
   text: "var(--iq-ink)", muted: "var(--iq-dim)", subtle: "var(--iq-soft)",
+  green: "#2DA05A", red: "#D2445C",
   greenSoft: "rgba(45,160,90,.14)", redSoft: "rgba(196,49,75,.12)", blueSoft: "rgba(var(--iq-accent-rgb),.14)",
   goldSoft: "rgba(200,153,42,.14)", blue: "var(--iq-accent)",
   font: "var(--rd-font-body, Inter, -apple-system, 'Segoe UI', sans-serif)",
@@ -531,6 +532,9 @@ const ROUNDS = [
   { v: "hr", l: "HR / Behavioral", d: "Culture fit, values & strengths", badge: "HR", detail: "Covers: STAR-format behavioral questions, strengths/weaknesses, team conflict, diversity & inclusion, why you left previous role." },
   { v: "full", l: "Full Interview", d: "All rounds — progressive difficulty", badge: "FULL", detail: "Covers: All stages in sequence — Warm-up → Screening → Technical → Leadership → HR → Pressure round → Wrap-up. Difficulty escalates across stages." },
 ];
+// Short chip names, as in the redesign. Display only: `round_label` sent to the
+// server still uses ROUNDS[].l, so prompts and stored records do not change.
+const ROUND_CHIP = { screening: "Screening", technical: "Technical", leadership: "Leadership", hr: "HR / Behavioural", full: "Full interview" };
 const FOCUS_OPTIONS = ["Communication", "Technical depth", "Confidence", "Structure", "Project storytelling", "Salary negotiation", "Other"];
 const LOADING_TIPS = [
   "Tip: Start your answers with a headline, then expand.",
@@ -997,7 +1001,7 @@ const CSS = `
   .iq-step-num{flex:none;width:34px;height:34px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:14px;font-weight:600;color:var(--iq-ink);background:var(--iq-glass-soft);border:1px solid var(--iq-border)}
   .iq-step-name{margin:0;font-size:17px;font-weight:600;color:var(--iq-ink)}
   .iq-label{display:block;font-size:14px;font-weight:600;color:var(--iq-ink);margin:16px 0 8px}
-  .iq-label:first-of-type{margin-top:0}
+  .iq-step-head + .iq-label{margin-top:0}
   .iq-label span{font-weight:400;color:var(--iq-dim)}
   .iq-chips{display:flex;flex-wrap:wrap;gap:8px}
   .iq-chip{min-height:40px;padding:0 16px;border-radius:999px;font-family:inherit;font-size:14px;font-weight:600;cursor:pointer;
@@ -1071,6 +1075,7 @@ const CSS = `
     background:radial-gradient(70% 120% at 0% 40%,color-mix(in srgb,#fff 34%,transparent),transparent 70%),linear-gradient(120deg,var(--iq-accent),color-mix(in srgb,var(--iq-accent) 86%,#fff));
     box-shadow:0 6px 18px rgba(var(--iq-accent-rgb),.3)}
   .iq-themed .vbtn:hover,.iq-themed .mba-btn-primary:hover{filter:brightness(1.05)}
+  .iq-themed .vbtn[style*="background"]{box-shadow:none}
   .iq-themed .mba-spinner{border-color:var(--iq-line);border-top-color:var(--iq-accent)}
   .iq-themed .iq-tabs{border-bottom-color:var(--iq-divider)}
   .iq-themed .iq-tab{color:var(--iq-dim);font-family:inherit}
@@ -1081,6 +1086,67 @@ const CSS = `
   .iq-themed .mba-pill-fail{background:rgba(196,49,75,.16);color:var(--iq-ink)}
   .iq-themed .round-detail{background:var(--iq-glass-soft);color:var(--iq-dim);border-left-color:var(--iq-accent)}
   .iq-themed .vi{background:var(--iq-glass-soft);color:var(--iq-ink);border:1px solid var(--iq-line);border-radius:14px;font-family:inherit}
+
+  /* ═══ Interview room on glass (scoped: .iq-roomwrap) ═══
+     The two call tiles stay dark on purpose: they frame a video feed and the
+     interviewer character, like any video call. Everything around them follows
+     the LMS theme. */
+  .iq-roomwrap{height:100%;box-sizing:border-box;padding:16px 18px;display:flex;flex-direction:column;font-family:var(--rd-font-body,Inter,-apple-system,'Segoe UI',sans-serif)}
+  .iq-roomwrap>div{flex:1;min-height:0}
+  .iq-roomwrap .iq-hud{background:var(--iq-glass);border:1px solid var(--iq-border);border-radius:26px;padding:14px 18px;margin-bottom:14px;
+    box-shadow:0 18px 50px rgba(0,0,0,.12),inset 0 1px 0 rgba(255,255,255,.2);-webkit-backdrop-filter:blur(34px) saturate(160%);backdrop-filter:blur(34px) saturate(160%)}
+  .iq-roomwrap .iq-hud-title{color:var(--iq-ink);font-family:'Playfair Display',Georgia,serif;font-size:20px;font-weight:700}
+  .iq-roomwrap .iq-hud-sub{color:var(--iq-dim);font-size:12.5px}
+  .iq-roomwrap .iq-hud-stage{background:rgba(200,153,42,.16);border-color:rgba(200,153,42,.45)}
+  .iq-roomwrap .iq-hud-stage-label{color:var(--iq-ink)}
+  .iq-roomwrap .iq-hud-end{border-radius:999px;min-height:38px;padding:0 18px;background:var(--iq-glass-strong);color:var(--iq-ink);border:1px solid color-mix(in srgb,var(--iq-ink) 18%,transparent);font-family:inherit}
+  .iq-roomwrap .iq-hud-end:hover{border-color:#C4314B;color:#C4314B}
+  .iq-roomwrap .iq-audio-btn{width:38px;height:38px;border-radius:50%;background:var(--iq-glass-strong);color:var(--iq-ink);border:1px solid color-mix(in srgb,var(--iq-ink) 16%,transparent)}
+  .iq-roomwrap .iq-audio-btn:hover{border-color:var(--iq-accent)}
+  .iq-roomwrap .iq-audio-btn:focus-visible,.iq-roomwrap .iq-ctl:focus-visible{outline-color:var(--iq-accent)}
+  .iq-roomwrap .iq-hud-stage-row>span[aria-live]{background:var(--iq-glass-soft)!important;color:var(--iq-ink)!important}
+  .iq-roomwrap .iq-room{background:var(--iq-glass);border:1px solid var(--iq-border);border-radius:26px;
+    box-shadow:0 18px 50px rgba(0,0,0,.12),inset 0 1px 0 rgba(255,255,255,.2);-webkit-backdrop-filter:blur(34px) saturate(160%);backdrop-filter:blur(34px) saturate(160%);--radius:20px}
+  .iq-roomwrap .iq-tile--active{border-color:var(--iq-accent);box-shadow:0 0 0 2px rgba(var(--iq-accent-rgb),.55),0 0 26px rgba(var(--iq-accent-rgb),.25)}
+  .iq-roomwrap .iq-cc-area{background:var(--iq-glass-soft);border:1px solid var(--iq-border)}
+  .iq-roomwrap .iq-cc{color:var(--iq-ink);font-family:inherit}
+  .iq-roomwrap .iq-cc-empty{color:var(--iq-dim);font-family:inherit}
+  .iq-roomwrap .iq-notice{background:var(--iq-glass-strong);border-color:var(--iq-line);color:var(--iq-ink);font-family:inherit}
+  .iq-roomwrap .iq-notice--gold{background:rgba(200,153,42,.16);border-color:rgba(200,153,42,.5)}
+  .iq-roomwrap .iq-notice--err,.iq-roomwrap .iq-notice--warn{background:rgba(196,49,75,.12);border-color:rgba(196,49,75,.45);color:var(--iq-ink)}
+  .iq-roomwrap .iq-strip{background:var(--iq-glass-strong);border-color:var(--iq-line)}
+  .iq-roomwrap .iq-strip-label{font-family:inherit;letter-spacing:.08em}
+  .iq-roomwrap .iq-strip-detail{color:var(--iq-dim);font-family:inherit}
+  .iq-roomwrap .iq-strip--teal{background:rgba(var(--iq-accent-rgb),.14);border-color:rgba(var(--iq-accent-rgb),.5)}
+  .iq-roomwrap .iq-strip--teal .iq-strip-label{color:var(--iq-ink)}
+  .iq-roomwrap .iq-strip--teal .iq-strip-dot{background:var(--iq-accent)}
+  .iq-roomwrap .iq-strip--orange{background:rgba(232,82,26,.14)}
+  .iq-roomwrap .iq-strip--orange .iq-strip-label,.iq-roomwrap .iq-strip--navy .iq-strip-label,.iq-roomwrap .iq-strip--idle .iq-strip-label{color:var(--iq-ink)}
+  .iq-roomwrap .iq-strip--navy{background:rgba(200,153,42,.16)}
+  .iq-roomwrap .iq-strip--idle .iq-strip-dot{background:var(--iq-soft)}
+  .iq-roomwrap .iq-chat{background:var(--iq-glass-strong);border:1px solid var(--iq-border)}
+  .iq-roomwrap .iq-chat-h,.iq-roomwrap .iq-chat-f{border-color:var(--iq-divider)}
+  .iq-roomwrap .iq-chat-f{background:transparent}
+  .iq-roomwrap .iq-chat-title,.iq-roomwrap .iq-bub--iq,.iq-roomwrap .iq-bub--me{color:var(--iq-ink);font-family:inherit}
+  .iq-roomwrap .iq-chat-sub,.iq-roomwrap .iq-chat-empty,.iq-roomwrap .iq-turn-who,.iq-roomwrap .iq-bub-meta,.iq-roomwrap .iq-bub-fix{color:var(--iq-dim);font-family:inherit}
+  .iq-roomwrap .iq-bub--iq{background:var(--iq-glass-soft);border-color:var(--iq-line)}
+  .iq-roomwrap .iq-bub--me{background:rgba(var(--iq-accent-rgb),.14);border-color:rgba(var(--iq-accent-rgb),.4)}
+  .iq-roomwrap .iq-bub-tick{color:var(--iq-accent)}
+  .iq-roomwrap .iq-chat-close{background:var(--iq-glass-soft);border-color:var(--iq-line);color:var(--iq-ink)}
+  .iq-roomwrap .iq-chat-in{background:var(--iq-glass-soft);border-color:var(--iq-line);color:var(--iq-ink);font-family:inherit}
+  .iq-roomwrap .iq-chat-in::placeholder{color:var(--iq-dim)}
+  .iq-roomwrap .iq-chat-send{border-radius:999px;background:var(--iq-accent);color:var(--iq-accent-ink);font-family:inherit}
+  /* The controls sit in their own glass pill under the room, not on the bare scene. */
+  .iq-roomwrap .iq-bar{width:fit-content;max-width:100%;margin:12px auto 0;padding:10px 16px;border-radius:999px;background:var(--iq-glass);border:1px solid var(--iq-border);
+    box-shadow:0 18px 50px rgba(0,0,0,.12),inset 0 1px 0 rgba(255,255,255,.2);-webkit-backdrop-filter:blur(34px) saturate(160%);backdrop-filter:blur(34px) saturate(160%)}
+  .iq-roomwrap .iq-ctl{background:var(--iq-glass-strong);color:var(--iq-ink);border-color:color-mix(in srgb,var(--iq-ink) 16%,transparent)}
+  .iq-roomwrap .iq-ctl:hover{border-color:var(--iq-accent);background:var(--iq-glass-strong)}
+  .iq-roomwrap .iq-ctl--off,.iq-roomwrap .iq-ctl--live{background:#E8521A;border-color:#E8521A;color:#fff}
+  .iq-roomwrap .iq-ctl--on{background:rgba(var(--iq-accent-rgb),.18);border-color:var(--iq-accent);color:var(--iq-ink)}
+  .iq-roomwrap .iq-ctl--end{background:#C4314B;border-color:#C4314B;color:#fff;font-family:inherit}
+  .iq-roomwrap .iq-ctl--end:hover{background:#a8283f}
+  .iq-roomwrap .iq-ctl-label{color:var(--iq-dim);font-family:inherit}
+  @media(max-width:640px){.iq-roomwrap{padding:10px 8px}.iq-roomwrap .iq-hud,.iq-roomwrap .iq-room{border-radius:20px}}
 `;
 
 function Tip({ children, style = {} }) {
@@ -1239,7 +1305,7 @@ function SetupScreen({ onStart, userName }) {
     ["Difficulty", difficulty],
     ["Feedback", mode === "coach" ? "After each answer" : "At the end"],
     ["Mode", (SESSION_MODES.find(m => m.v === sessionMode) || {}).l],
-    ["Round", (ROUNDS.find(r => r.v === round) || {}).l],
+    ["Round", ROUND_CHIP[round] || (ROUNDS.find(r => r.v === round) || {}).l],
     ["Focus", focus.length ? focus.map(f => (f === "Other" ? (customFocus.trim() || "Other") : f)).join(", ") : "None chosen"],
     ["Job description", jd.trim() ? "Used" : "Not used"],
   ];
@@ -1273,16 +1339,16 @@ function SetupScreen({ onStart, userName }) {
           </div>
           {company === "Other" && <input value={customCompany} onChange={e => setCustomCompany(e.target.value.slice(0, 120))} placeholder="Company style / sector…" aria-label="Company style or sector" className="iq-field" style={{ marginTop: 8 }} />}
 
-          <label className="iq-label" htmlFor="iq-company">Specific company <span>(optional)</span></label>
+          <label className="iq-label" htmlFor="iq-company">Specific company</label>
           <input id="iq-company" value={companyName} onChange={e => setCompanyName(e.target.value.slice(0, 120))} placeholder="e.g. KPMG, Razorpay, Zerodha, Deloitte" className="iq-field" />
           {alumniCount > 0 && (
             <div className="iq-callout gold"><strong>{alumniCount} real questions</strong> from alumni at {finalCompany} for {finalRole}.</div>
           )}
 
-          <label className="iq-label" htmlFor="iq-jd">Job description <span>(optional)</span></label>
+          <label className="iq-label" htmlFor="iq-jd">Job description</label>
           <textarea id="iq-jd" value={jd} onChange={e => setJd(e.target.value.slice(0, 2000))} rows={3} maxLength={2000} placeholder="Paste the JD — questions will be tailored to it" className="iq-field" />
 
-          <label className="iq-label" htmlFor="iq-intro">Quick self-introduction <span>(optional)</span></label>
+          <label className="iq-label" htmlFor="iq-intro">Quick self-introduction</label>
           <textarea id="iq-intro" value={intro} onChange={e => setIntro(e.target.value.slice(0, 4000))} rows={2} maxLength={4000} placeholder="e.g. MBA graduate with 3 years in BFSI, led a credit risk project at ICICI…" className="iq-field" />
         </section>
 
@@ -1328,7 +1394,6 @@ function SetupScreen({ onStart, userName }) {
           <div className="iq-chips" role="group" aria-label="How you answer">
             {SESSION_MODES.map(m => <button key={m.v} type="button" className="iq-chip" aria-pressed={sessionMode === m.v} onClick={() => setSessionMode(m.v)}>{m.l}</button>)}
           </div>
-          <div className="iq-note">{(SESSION_MODES.find(m => m.v === sessionMode) || {}).d}.</div>
 
           <span className="iq-label">Interviewer voice</span>
           <div className="iq-chips" role="group" aria-label="Interviewer voice">
@@ -1342,11 +1407,9 @@ function SetupScreen({ onStart, userName }) {
         <section className="iq-card iq-glass" aria-labelledby="iq-s3">
           <div className="iq-step-head"><span className="iq-step-num" aria-hidden="true">3</span><h2 className="iq-step-name" id="iq-s3">The round</h2></div>
           <div className="iq-chips" role="group" aria-label="Round">
-            {ROUNDS.map(r => <button key={r.v} type="button" className="iq-chip" aria-pressed={round === r.v} onClick={() => setRound(r.v)}>{r.l}</button>)}
+            {ROUNDS.map(r => <button key={r.v} type="button" className="iq-chip" aria-pressed={round === r.v} onClick={() => setRound(r.v)}>{ROUND_CHIP[r.v] || r.l}</button>)}
           </div>
-          <div className="iq-note">{(ROUNDS.find(r => r.v === round) || {}).detail}</div>
-
-          <span className="iq-label">Focus areas <span>(optional — pick any)</span></span>
+          <span className="iq-label" style={{ marginTop: 18 }}>Focus areas</span>
           <div className="iq-chips" role="group" aria-label="Focus areas">
             {FOCUS_OPTIONS.map(f => <button key={f} type="button" className="iq-chip" aria-pressed={focus.includes(f)} onClick={() => toggleFocus(f)}>{f}</button>)}
           </div>
@@ -3973,7 +4036,7 @@ function InterviewScreen({ config, sessionId, greeting, greetingSegments, initia
                 <IconSliders />
               </button>
             )}
-            <span className="iq-hud-timer" style={{ color: secondsLeft <= 60 ? "#ff6b6b" : secondsLeft <= 180 ? T.gold : "#fff" }}>{mmss(secondsLeft)}</span>
+            <span className="iq-hud-timer" style={{ color: secondsLeft <= 60 ? "#D2445C" : secondsLeft <= 180 ? "#B07D12" : "var(--iq-ink)" }}>{mmss(secondsLeft)}</span>
             <button className="iq-hud-end" onClick={handleEndClick}>End</button>
             {menuOpen && (
               <StageSettingsMenu
@@ -4223,7 +4286,8 @@ function InterviewScreen({ config, sessionId, greeting, greetingSegments, initia
         </>
       ) : (
         <>
-      <div ref={scrollRef} style={{ flex: 1, overflowY: "auto", padding: "20px 28px", background: T.bg }}>
+      {/* Classic typed mode: a light sheet on the LMS scene (its bubbles are light/navy). */}
+      <div ref={scrollRef} style={{ flex: 1, overflowY: "auto", padding: "20px 28px", background: "rgba(255,255,255,.88)", borderRadius: "26px 26px 0 0", border: "1px solid var(--iq-border)", borderBottom: "none", WebkitBackdropFilter: "blur(30px)", backdropFilter: "blur(30px)" }}>
         <div style={{ maxWidth: 700, margin: "0 auto", display: "flex", flexDirection: "column", gap: 14 }}>
           {messages.map((m, i) => { const isV = m.role === "assistant"; const speaking = isV && i === lastAssistantIdx && audioPlaying; return (
             <div key={i} style={{ display: "flex", gap: 10, flexDirection: isV ? "row" : "row-reverse", alignItems: "flex-start", animation: "iqFade .3s ease" }}>
@@ -4247,7 +4311,7 @@ function InterviewScreen({ config, sessionId, greeting, greetingSegments, initia
         </div>
       </div>
 
-      <div style={{ background: T.white, borderTop: "1px solid " + T.border, padding: "14px 28px", flexShrink: 0 }}>
+      <div style={{ background: "#fff", borderTop: "1px solid " + T.border, padding: "14px 28px", flexShrink: 0, borderRadius: "0 0 26px 26px", border: "1px solid var(--iq-border)", borderTopColor: T.border }}>
         <div style={{ maxWidth: 700, margin: "0 auto", display: "flex", gap: 10, alignItems: "flex-end" }}>
           <textarea ref={inputRef} value={input} onChange={e => setInput(e.target.value.slice(0, 4000))} onKeyDown={handleKey} rows={1} maxLength={4000} placeholder={awaitingRating ? "Rate your confidence above to continue" : ended ? "Interview ended" : reverseMode ? "Ask your question…" : transcribing ? "Transcribing your answer…" : recording ? "Listening… tap the square to stop" : "Type your answer…"} disabled={inputDisabled} className="vi" style={{ flex: 1, resize: "none", minHeight: 44, maxHeight: 140, borderRadius: 10 }} />
           {/* Voice Phase 3 Part B: mic is ACTIVE in every answering round (Warm-up,
@@ -4708,8 +4772,8 @@ function DebriefScreen({ config, sessionId, onRestart, onViewHistory }) {
 
   const actions = (
     <div style={{ display: "flex", gap: 10 }}>
-      <button onClick={onRestart} className="vbtn">Start Another Mock</button>
-      <button onClick={onViewHistory} className="vbtn" style={{ background: G.white, color: G.navy, border: "1.5px solid " + G.border }}>View History</button>
+      <button onClick={onRestart} className="vbtn">Start another mock</button>
+      <button onClick={onViewHistory} className="vbtn" style={{ background: G.white, color: G.navy, border: "1.5px solid " + G.border }}>View history</button>
     </div>
   );
 
@@ -4779,7 +4843,7 @@ function DebriefScreen({ config, sessionId, onRestart, onViewHistory }) {
 
       {/* 6. THE FIXES THAT MATTER — each with something to do about it tomorrow. */}
       {gaps.length > 0 ? (
-        <RdCard title={`The ${gaps.length} ${gaps.length === 1 ? "fix" : "fixes"} that matter`} titleColor="#7a5e00" accent={G.gold} profile={profile}>
+        <RdCard title={`The ${gaps.length} ${gaps.length === 1 ? "fix" : "fixes"} that matter`} accent={G.gold} profile={profile}>
           {gaps.map((g, i) => (
             <div key={i} style={{ marginBottom: 16, paddingBottom: i < gaps.length - 1 ? 14 : 0, borderBottom: i < gaps.length - 1 ? "1px solid " + G.border : "none" }}>
               <div style={{ display: "flex", gap: 10, alignItems: "baseline" }}>
@@ -4810,8 +4874,8 @@ function DebriefScreen({ config, sessionId, onRestart, onViewHistory }) {
               )}
               {g.tryThisNextTime && (
                 <div style={{ marginTop: 10, marginLeft: 32, padding: "10px 14px", borderRadius: 8, background: "var(--iq-glass-soft)", border: "1px solid " + G.gold }}>
-                  <div style={{ fontSize: 10, letterSpacing: ".1em", textTransform: "uppercase", color: "#7a5e00", marginBottom: 4 }}>Try this next time</div>
-                  <div style={{ fontSize: 13, lineHeight: 1.6, color: "#5a4500", fontWeight: 600 }}>{g.tryThisNextTime}</div>
+                  <div style={{ fontSize: 10, letterSpacing: ".1em", textTransform: "uppercase", color: "#B07D12", marginBottom: 4 }}>Try this next time</div>
+                  <div style={{ fontSize: 13, lineHeight: 1.6, color: "var(--iq-ink)", fontWeight: 600 }}>{g.tryThisNextTime}</div>
                 </div>
               )}
               {g.upskillizeCourse && <div style={{ fontSize: 12, color: G.navy, fontWeight: 700, marginTop: 8, paddingLeft: 32 }}>Study: {g.upskillizeCourse}</div>}
@@ -5133,7 +5197,7 @@ function HistoryDetail({ sessionId, onBack }) {
           {(d.strengths?.length > 0 || d.gaps?.length > 0) && (
             <div className="mba-grid-2" style={{ marginBottom: 16 }}>
               {d.strengths?.length > 0 && <div className="vc" style={{ borderLeft: "3px solid " + G.green }}><div className="vc-h"><span className="vc-t" style={{ color: G.green }}>What went well</span></div><div className="vc-b">{d.strengths.map(asStrength).map((x, i) => <div key={i} style={{ fontSize: 13, lineHeight: 1.6, marginBottom: 6 }}>• {x.strength}</div>)}</div></div>}
-              {d.gaps?.length > 0 && <div className="vc" style={{ borderLeft: "3px solid " + G.gold }}><div className="vc-h"><span className="vc-t" style={{ color: "#7a5e00" }}>Where to improve</span></div><div className="vc-b">{d.gaps.map((g, i) => <div key={i} style={{ marginBottom: 8 }}><div style={{ fontSize: 13 }}>{g.gap}</div>{g.upskillizeCourse && <div style={{ fontSize: 11, color: G.navy, fontWeight: 700, marginTop: 3 }}>Study: {g.upskillizeCourse}</div>}</div>)}</div></div>}
+              {d.gaps?.length > 0 && <div className="vc" style={{ borderLeft: "3px solid " + G.gold }}><div className="vc-h"><span className="vc-t">Where to improve</span></div><div className="vc-b">{d.gaps.map((g, i) => <div key={i} style={{ marginBottom: 8 }}><div style={{ fontSize: 13 }}>{g.gap}</div>{g.upskillizeCourse && <div style={{ fontSize: 11, color: G.navy, fontWeight: 700, marginTop: 3 }}>Study: {g.upskillizeCourse}</div>}</div>)}</div></div>}
             </div>
           )}
         </>
@@ -5215,9 +5279,9 @@ function SettingsScreen({ onBack }) {
             {!confirming ? (
               <button onClick={() => { setConfirming(true); setMsg(null); setError(null); }} disabled={busy} className="vbtn" style={{ width: "auto", display: "inline-flex", background: G.white, color: G.red, border: "1.5px solid " + G.red, opacity: busy ? 0.6 : 1 }}>Delete my data</button>
             ) : (
-              <div style={{ padding: "14px 16px", borderRadius: 10, background: G.redSoft, border: "1px solid #f5c6c2" }}>
+              <div style={{ padding: "14px 16px", borderRadius: 10, background: G.redSoft, border: "1px solid rgba(196,49,75,.35)" }}>
                 <div style={{ fontSize: 13, fontWeight: 700, color: G.red, marginBottom: 4 }}>Are you sure?</div>
-                <div style={{ fontSize: 13, color: "#7a2018", lineHeight: 1.6, marginBottom: 12 }}>This permanently deletes all your InterviewIQ data. This action cannot be reversed.</div>
+                <div style={{ fontSize: 13, color: "var(--iq-ink)", lineHeight: 1.6, marginBottom: 12 }}>This permanently deletes all your InterviewIQ data. This action cannot be reversed.</div>
                 <div style={{ display: "flex", gap: 10 }}>
                   <button onClick={doDelete} disabled={busy} className="vbtn" style={{ width: "auto", display: "inline-flex", background: G.red }}>Yes, delete everything</button>
                   <button onClick={() => setConfirming(false)} disabled={busy} className="vbtn" style={{ width: "auto", display: "inline-flex", background: G.white, color: G.navy, border: "1.5px solid " + G.border }}>Cancel</button>
@@ -5536,7 +5600,7 @@ export default function App() {
         </div></div>
       )}
       {screen === "resume" && <div className="iq-page"><div className="iq-themed"><ResumePrompt config={resumeCfg} onResume={doResume} onDiscard={restart} /></div></div>}
-      {screen === "interview" && <InterviewScreen config={config} sessionId={sessionId} greeting={greeting} greetingSegments={greetingSegments} initialState={initialState} initialMessages={initialMessages} startedAt={startedAt} onEnd={() => setScreen("debrief")} onRestart={restart} />}
+      {screen === "interview" && <div className="iq-roomwrap"><InterviewScreen config={config} sessionId={sessionId} greeting={greeting} greetingSegments={greetingSegments} initialState={initialState} initialMessages={initialMessages} startedAt={startedAt} onEnd={() => setScreen("debrief")} onRestart={restart} /></div>}
     </>
   );
 }
